@@ -501,6 +501,142 @@
     font-size: 15.5px; color: var(--ink);
   }
   .quote .src { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ink-muted); }
+  /* ---------- A história de um joelho: a cronologia (copiada da maqueta; prefixo cr-, escopada a .cr-root) ---------- */
+/* =====================================================================================================
+   Cronologia da articulação — estilos. Prefixo `cr-`; tudo escopado a `.cr-root`, para se poder colar noutra
+   página sem colidir. Os tokens são os do brand kit (~/Developer/ubnic-brand-kit/lib/ubnic.css), copiados com
+   os MESMOS nomes, só dentro de `.cr-root`: no ecrã verdadeiro vêm do kit e não se redefinem. Não se mudam aqui.
+   As cores das categorias (laranja, azul, verde, vermelho) são as do esquema do dono (4/12), não do kit.
+   ===================================================================================================== */
+.cr-root {
+  --bg: #f4f7f6; --paper: #fcfdfd; --s1: rgba(255,255,255,0.70); --s2: rgba(255,255,255,0.50); --s3: rgba(255,255,255,0.85); --s4: #e8eeec;
+  --bdr: rgba(59,135,123,0.15); --bdr2: rgba(59,135,123,0.30);
+  --t1: #2c3e50; --t2: #445566; --t3: #586b7f; --t4: #6f7276;
+  --teal: #3b877b; --teal-dark: #2a6058; --teal-text: var(--teal-dark); --teal-btn: #387f74;
+  --teal-bg: rgba(59,135,123,0.07); --teal-bdr: rgba(59,135,123,0.22);
+  --r: 8px; --r2: 12px; --r-pill: 99px;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Roboto Mono', ui-monospace, monospace;
+  --sh-card: 0 4px 14px -6px rgba(44,62,80,0.13); --sh-pop: 0 6px 18px -4px rgba(44,62,80,0.18);
+  --focus-ring: 0 0 0 3px rgba(59,135,123,0.15);
+  /* categorias do esquema do dono; o texto por cima é sempre escuro (contraste ≥ 4,5:1 nos quatro) */
+  --cr-laranja: #f4a582; --cr-azul: #a9cbea; --cr-protocolo: #86b6e6; --cr-verde: #8fd694; --cr-vermelho: #f59a8c; --cr-tinta: #1d2b38;
+  position: relative; font-family: var(--font-sans); color: var(--t1); font-size: 14px; line-height: 1.45; text-align: left;
+}
+.cr-root *, .cr-root *::before, .cr-root *::after { box-sizing: border-box; }
+.cr-root button { font-family: inherit; color: inherit; }
+.cr-root :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Barra de cima: papel, colunas, legenda */
+.cr-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
+.cr-rot { font: 600 10.5px/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+.cr-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--s2); padding: 2px; border-radius: var(--r); border: 1px solid var(--bdr); }
+.cr-seg button { cursor: pointer; border: 1px solid transparent; background: transparent; color: var(--t2); font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 6px; min-height: 32px; }
+.cr-seg button:hover { color: var(--t1); background: var(--s3); }
+.cr-seg button[aria-pressed="true"] { background: var(--teal-btn); color: #fff; }
+.cr-papel-txt { font-size: 12.5px; color: var(--t2); }
+.cr-inventado { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--t2); background: var(--s4); border: 1px solid var(--bdr); border-radius: var(--r-pill); padding: 3px 10px; }
+.cr-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.cr-chip { cursor: pointer; border: 1px dashed var(--bdr2); background: transparent; color: var(--t3); border-radius: var(--r-pill); padding: 3px 10px; font-size: 12px; font-weight: 600; min-height: 28px; }
+.cr-chip:hover { color: var(--t1); border-color: var(--teal); }
+.cr-chip[aria-pressed="true"] { border-style: solid; border-color: var(--teal-bdr); background: var(--teal-bg); color: var(--teal-text); }
+.cr-chip.cr-todas { border-style: solid; color: var(--t2); }
+.cr-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 12.5px; color: var(--t2); margin-bottom: 10px; }
+.cr-legenda > span { display: inline-flex; align-items: center; gap: 6px; }
+.cr-sw { display: inline-block; width: 16px; height: 11px; border-radius: 3px; flex: none; }
+.cr-sw.cr-sw-aprox { width: 5px; height: 14px; }
+.cr-sw.cr-sw-corte { width: 18px; height: 10px; }
+.cr-como { position: relative; }
+.cr-como > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--teal-text); }
+.cr-como > summary::-webkit-details-marker { display: none; }
+.cr-como ul { margin: 8px 0 0; padding: 10px 14px 10px 28px; background: var(--paper); border: 1px solid var(--bdr); border-radius: var(--r); max-width: 64ch; color: var(--t2); font-size: 13px; }
+.cr-como li { margin-bottom: 4px; }
+.cr-i { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: none; border-radius: 50%; border: 1px solid var(--teal-bdr); background: var(--teal-bg); color: var(--teal-text); font: 700 11px/1 var(--font-sans); font-style: italic; cursor: pointer; padding: 0; }
+
+/* O quadro: cabeçalho fixo em cima, régua do tempo fixa à esquerda, desliza nos dois sentidos */
+.cr-scroll { position: relative; overflow: auto; max-height: min(78vh, 900px); border: 1px solid var(--bdr2); border-radius: var(--r2); background: var(--paper); overscroll-behavior: contain; }
+.cr-grade { position: relative; min-width: 100%; }
+.cr-cab { position: sticky; top: 0; z-index: 6; display: flex; background: var(--paper); border-bottom: 1px solid var(--bdr2); }
+.cr-canto { position: sticky; left: 0; z-index: 7; flex: none; background: var(--paper); border-right: 1px solid var(--bdr2); font: 600 10.5px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--t3); padding: 10px 8px; }
+.cr-col-cab { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; padding: 9px 6px 8px 8px; border-left: 1px solid var(--bdr); font-size: 12px; font-weight: 650; line-height: 1.25; color: var(--t1); }
+.cr-col-cab:first-of-type { border-left: 0; }
+.cr-corpo { display: flex; }
+.cr-regua { position: sticky; left: 0; z-index: 5; flex: none; background: var(--paper); border-right: 1px solid var(--bdr2); }
+.cr-pista { position: relative; flex: none; overflow: hidden; }
+.cr-vazio { padding: 28px 18px; color: var(--t3); font-size: 13.5px; }
+
+/* Régua: meses, linhas de referência, faixa do caso, cortes */
+.cr-tique { position: absolute; left: 0; right: 14px; transform: translateY(-50%); text-align: right; font: 500 10.5px/1 var(--font-mono); color: var(--t3); white-space: nowrap; }
+.cr-guia { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dotted var(--bdr2); }
+.cr-ref { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px solid var(--teal); z-index: 1; }
+.cr-ref-rot { position: absolute; left: 4px; right: 14px; transform: translateY(-50%); text-align: right; z-index: 2; font-size: 11.5px; font-weight: 700; color: var(--teal-text); background: var(--paper); line-height: 1.15; padding: 2px 0; }
+.cr-ref-rot small { display: block; font: 500 10px/1.2 var(--font-mono); color: var(--t3); }
+.cr-caso { position: absolute; right: 4px; width: 6px; border-radius: 3px; background: var(--teal-bdr); border: 1px solid var(--teal); }
+.cr-caso-rot { position: absolute; right: 13px; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 10px/1 var(--font-mono); letter-spacing: .06em; color: var(--teal-text); white-space: nowrap; }
+.cr-corte { position: absolute; left: 0; right: 0; background-color: var(--s4); opacity: .75;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 5 L3 1 L6 5 L9 1 L12 5' fill='none' stroke='%23586b7f' stroke-width='1'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 5 L3 1 L6 5 L9 1 L12 5' fill='none' stroke='%23586b7f' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x, repeat-x; background-position: 0 2px, 0 calc(100% - 2px); }
+.cr-corte-rot { position: absolute; left: 2px; right: 14px; transform: translateY(-50%); text-align: right; font: 600 10px/1.2 var(--font-mono); color: var(--t2); }
+.cr-corte-rot span { display: block; font-weight: 500; color: var(--t3); }
+.cr-hoje { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--t3); opacity: .6; }
+
+/* Entradas */
+.cr-ent { position: absolute; z-index: 2; border: 0; margin: 0; cursor: pointer; color: var(--cr-tinta); text-align: left; font: 600 11.5px/1.2 var(--font-sans); border-radius: 6px; box-shadow: 0 1px 0 rgba(29,43,56,.10); transition: opacity .12s; }
+.cr-ponto { height: 22px; padding: 0 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 4px; }
+.cr-ponto .cr-txt { overflow: hidden; text-overflow: ellipsis; }
+.cr-faixa { overflow: hidden; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+.cr-faixa.cr-vertical { align-items: center; }
+.cr-faixa .cr-txt { position: relative; z-index: 2; display: block; padding: 4px 6px; white-space: normal; overflow-wrap: anywhere; }
+.cr-faixa.cr-vertical .cr-txt { writing-mode: vertical-rl; padding: 6px 3px; margin: 0 auto; white-space: nowrap; }
+.cr-laranja { background: var(--cr-laranja); }
+.cr-azul { background: var(--cr-azul); }
+.cr-protocolo { background: var(--cr-protocolo); }
+.cr-verde { background: var(--cr-verde); }
+.cr-vermelho { background: var(--cr-vermelho); }
+.cr-passagem { background: linear-gradient(90deg, var(--cr-laranja), var(--cr-azul)); }
+.cr-faixa.cr-passagem { background: linear-gradient(180deg, var(--cr-laranja), var(--cr-azul)); }
+.cr-ent:hover, .cr-ent.cr-ativa { outline: 2px solid var(--teal-dark); outline-offset: 1px; z-index: 3; }
+.cr-aprox-sinal { font-weight: 700; opacity: .8; flex: none; }
+.cr-banda { position: absolute; z-index: 1; width: 5px; border-radius: 3px; background: repeating-linear-gradient(180deg, var(--t3) 0 3px, transparent 3px 6px); opacity: .7; }
+.cr-esb { position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.cr-esb-ini { top: 0; background: linear-gradient(180deg, var(--paper), rgba(252,253,253,0)); }
+.cr-esb-fim { bottom: 0; background: linear-gradient(0deg, var(--paper), rgba(252,253,253,0)); }
+.cr-marca { position: absolute; left: 3px; right: 3px; height: 0; border-top: 2px solid rgba(29,43,56,.45); z-index: 1; pointer-events: none; }
+.cr-foco .cr-ent:not(.cr-rel), .cr-foco .cr-banda:not(.cr-rel) { opacity: .25; }
+.cr-fios { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2; overflow: visible; }
+.cr-fios path { fill: none; stroke: var(--teal-dark); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.cr-fios circle { fill: var(--teal-dark); }
+
+/* Sem data */
+.cr-semdata { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding: 9px 12px; border: 1px dashed var(--bdr2); border-radius: var(--r); background: var(--s2); }
+.cr-semdata[hidden] { display: none; }
+.cr-semdata .cr-ent { position: static; }
+.cr-semdata-nota { font-size: 12px; color: var(--t3); }
+
+/* O pormenor (atrás do «i») */
+.cr-pop { position: absolute; z-index: 30; width: 310px; max-width: calc(100% - 8px); background: var(--paper); color: var(--t1); border: 1px solid var(--bdr2); border-radius: var(--r2); box-shadow: var(--sh-pop); padding: 12px 14px; font-size: 13px; line-height: 1.4; }
+.cr-pop[hidden] { display: none; }
+.cr-pop-tipo { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--teal-text); }
+.cr-estado { font: 600 11px/1.4 var(--font-sans); padding: 1px 8px; border-radius: var(--r-pill); background: var(--s4); color: var(--t2); border: 1px solid var(--bdr); white-space: nowrap; }
+.cr-pop-tit { margin: 5px 0 8px; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.cr-pop dl { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 4px 10px; margin: 0; }
+.cr-pop dt { color: var(--t3); font-size: 12px; }
+.cr-pop dd { margin: 0; font-size: 12.5px; color: var(--t1); }
+.cr-pop ul { margin: 0; padding-left: 15px; }
+.cr-pop li { margin-bottom: 2px; }
+.cr-pop-regra { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--bdr); color: var(--t2); font-size: 12px; }
+.cr-pop-dica { margin-top: 7px; font-size: 11px; color: var(--t3); }
+.cr-pop-txt { margin: 0; color: var(--t2); font-size: 13px; }
+.cr-lig { background: none; border: 0; padding: 0; margin: 0; color: var(--teal-text); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.cr-mudo { color: var(--t3); font-style: italic; }
+
+@media (max-width: 600px) {
+  .cr-inventado { margin-left: 0; }
+  .cr-scroll { max-height: 72vh; }
+}
+@media (prefers-reduced-motion: reduce) { .cr-ent { transition: none; } }
+  #historia .cr-root { margin: 22px 0 6px; }
+  #historia .cr-scroll { background: rgba(255,255,255,0.92); box-shadow: var(--shadow-md); }
 </style>
 </head>
 <body>
@@ -548,6 +684,7 @@
     <div class="bar" id="tocbar">
       <a href="#porque">Porquê medir</a>
       <a href="#esquema">O esquema completo</a>
+      <a href="#historia">A história de um joelho</a>
       <a href="#formas">Três formas de usar</a>
       <a href="#dados">Proteção de dados</a>
       <a href="#fronteira">Fronteira clínica</a>
@@ -928,6 +1065,25 @@
   </div>
 </section>
 
+<!-- ============ A HISTÓRIA DE UM JOELHO ============ -->
+<section id="historia">
+  <div data-slide>
+  <div class="wrap">
+    <h2>A história de um joelho</h2>
+    <p>Cada articulação tem a sua história: a lesão, as queixas, as consultas, os questionários, os exames, a cirurgia e a recuperação. A UBNIC PROMs junta tudo numa só linha do tempo por articulação. Quem acompanha o doente vê de relance o que aconteceu, por que ordem e onde ficou registado. É sobre esta linha que se fazem depois as análises dos resultados.</p>
+    <p>O exemplo é <strong>inventado</strong>: um jogador de futebol amador rompe o ligamento cruzado anterior do joelho direito, é operado e volta a jogar. Nenhum dado é de um doente real. Passe o rato ou toque numa entrada para ver o pormenor.</p>
+    <div data-cronologia></div>
+    <div class="mini-grid">
+      <div class="mini"><h3>O tempo corre para baixo</h3><p>Cada coluna é uma parte da história. As duas linhas marcam a lesão e a cirurgia. Os meses longos sem registos encolhem, com uma marca de corte.</p></div>
+      <div class="mini"><h3>As cores dizem de onde vem</h3><p>A laranja, o que vem do joelho antes de haver protocolo; a azul, o que o protocolo da equipa define depois da decisão; a verde e a vermelho, o desporto livre ou com limites. Nunca dizem se está bem ou mal.</p></div>
+      <div class="mini"><h3>As datas como foram ditas</h3><p>«Em abril» não passa a «1 de abril». Uma data aproximada desenha-se como um intervalo, e o que não tem data fica à parte.</p></div>
+      <div class="mini"><h3>Cada pessoa vê o seu</h3><p>O cirurgião vê tudo; o fisioterapeuta, a reabilitação; a administrativa, os contactos, a lista e a cirurgia. Cada um pode abrir as outras colunas, dentro do que o seu papel pode ler.</p></div>
+    </div>
+    <p>A linha do tempo mostra o que foi registado, por quem e quando. Não tira conclusões nem decide nada: a decisão é sempre do profissional.</p>
+  </div>
+  </div>
+</section>
+
 <!-- ============ TRÊS FORMAS DE USAR ============ -->
 <section id="formas">
   <div data-slide>
@@ -1146,6 +1302,708 @@
   </div>
 </footer>
 
+<script id="cr-dados">
+/* =====================================================================================================
+   O CASO INVENTADO — a forma que a app vai ter de produzir
+   A leitura é `lerCronologia(ctx, { doente, regiao, eixo }, filtros?)` (contrato #5044 §5.1, com a chave
+   «região + eixo» da nota de 9/12). Os acontecimentos e o início do caso são os da migração #13 (#5043).
+   ⚠️ Caso INVENTADO: nenhum doente, nenhum nome, nenhum número de processo, nenhuma base lida.
+
+   Forma de cada entrada:
+     id          identificador opaco (na app, o id da linha de onde vem; nada se copia, #5044 §1.3)
+     coluna      a dimensão do ecrã (uma das 13 colunas do esquema do dono)
+     tipo        a linha da tabela do #5044 §2 (C01 … C13)
+     cor         a categoria do esquema do dono: laranja (da articulação, antes do protocolo) · azul (o que
+                 o protocolo ativado define) · passagem (a consulta onde se passa de um ao outro) · protocolo
+                 (o próprio protocolo) · verde / vermelho (desporto livre / restrito). Diz de onde vem, nunca
+                 se está bem ou mal (D5)
+     curto       o rótulo curto à vista (#5044 §5.1 «um rótulo curto»); rotulo = o nome completo, atrás do «i»
+     data        { dia: "AAAA-MM-DD", precisao: "dia" | "semana" | "mes" | "ano" }: grava-se o PRIMEIRO dia do
+                 período (E1-b4; a semana é ISO e começa à segunda); null = «sem data» (bloco à parte, §4)
+     fim         só nos intervalos: outra data com precisão, ou { aberto: "ainda não acabou" | "não se disse" }
+     estado      quando o tipo o tem (suspeita · confirmado · afastado; ativado; resolvida…)
+     origem      { caso: n } ou { antecedente: true } — lê-se por `arrumarFacto` (#13 §6), não se grava
+     registadoEm o contacto onde foi registada (id de uma entrada da coluna «contactos»), ou `registo` em texto
+     ligacoes    [{ tipo, para }]: as ligações que alguém fez (E3 pedido/visto, E4 «baseado em», #5043 «preso a»);
+                 a app só guarda e mostra as que o médico fez, nunca as infere
+     marcos      [{ dia, texto, contacto? }]: o estado registado em cada contacto (queixas, E5-a) ou os passos
+                 de um período (lista, C12)
+     nota        texto livre: só atrás do «i», e só para quem o pode ler (D4; a administrativa não o vê)
+     regra       uma frase que diz que regra aprovada esta entrada mostra (só na maqueta; a app não a tem)
+   ===================================================================================================== */
+const CRONOLOGIA_EXEMPLO = {
+  inventado: true,
+  // #5044 §3.1, com a nota ⟳ 9/12: a chave é (doente, região, eixo). Aqui: o joelho, eixo «lado», direito.
+  chave: { doente: "exemplo", regiao: "joelho", eixo: "lado", valor: "direito" },
+  // #5044 §4: o «hoje» é o dia de Lisboa (#5036). Fixo na maqueta, para não mudar com o calendário.
+  hoje: "2026-10-20",
+  // #5044 C13 + #13: o caso guarda só os limites. O início é um acontecimento (`cases.start_event_id`); a alta
+  // da consulta fecha-o (C12). Nenhum ecrã edita a data do início: corrige-se o acontecimento (dono, 12/12).
+  casos: [{ numero: 1, inicio: "A1", alta: { dia: "2026-09-15", contacto: "K7" } }],
+  // As duas linhas horizontais: as âncoras do contrato do protocolo aplicado (#5044 §5.3).
+  referencias: [
+    { entrada: "A1", rotulo: "Trauma" },
+    { entrada: "S1", rotulo: "Cirurgia", sub: "dia 0" }
+  ],
+  entradas: [
+    /* ---- Trauma — C01, acontecimento clínico (`clinical_events`, #13) ---- */
+    { id: "A1", coluna: "trauma", tipo: "C01", cor: "laranja", curto: "Torção", rotulo: "Torção do joelho a jogar futebol",
+      data: { dia: "2025-03-08", precisao: "dia" }, estado: "com trauma", origem: { caso: 1 }, registadoEm: "K1",
+      nota: "Pivô com o pé fixo, sem contacto. Não conseguiu continuar o jogo.",
+      regra: "É o acontecimento de início do caso 1. Corrigir a data dele move o início do caso; a data do início não se edita à parte." },
+
+    /* ---- Queixas — períodos presos a um acontecimento, com o estado em cada contacto (E5, E5-a) ---- */
+    { id: "Q1", coluna: "queixas", tipo: "C01", cor: "laranja", curto: "Dor", rotulo: "Dor",
+      data: { dia: "2025-03-08", precisao: "dia" }, fim: { dia: "2025-04-01", precisao: "mes" }, estado: "resolvida",
+      origem: { caso: 1 }, registadoEm: "K1", ligacoes: [{ tipo: "presa a", para: "A1" }],
+      marcos: [{ dia: "2025-03-20", texto: "registada", contacto: "K1" }, { dia: "2025-05-06", texto: "resolvida em abril de 2025", contacto: "K2" }],
+      regra: "Resolveu-se em abril, sem dia: o fim desenha-se como intervalo, não como ponto." },
+    { id: "Q2", coluna: "queixas", tipo: "C01", cor: "laranja", curto: "Instabilidade", rotulo: "Instabilidade (falseios)",
+      data: { dia: "2025-03-24", precisao: "semana" }, fim: { dia: "2025-09-30", precisao: "dia" }, estado: "resolvida",
+      origem: { caso: 1 }, registadoEm: "K2", ligacoes: [{ tipo: "presa a", para: "A1" }],
+      marcos: [{ dia: "2025-05-06", texto: "registada: falseios desde o fim de março", contacto: "K2" }, { dia: "2025-09-02", texto: "mantém", contacto: "K3" }, { dia: "2025-09-30", texto: "resolvida", contacto: "K4" }],
+      nota: "Falseios a descer escadas e ao mudar de direção." },
+    { id: "Q3", coluna: "queixas", tipo: "C01", cor: "azul", curto: "Dor", rotulo: "Dor depois da cirurgia",
+      data: { dia: "2025-09-16", precisao: "dia" }, fim: { dia: "2025-10-28", precisao: "dia" }, estado: "resolvida",
+      origem: { caso: 1 }, registadoEm: "K4",
+      marcos: [{ dia: "2025-09-30", texto: "registada: melhor", contacto: "K4" }, { dia: "2025-10-28", texto: "resolvida", contacto: "K5" }],
+      regra: "Do rastreio pós-operatório (E9): é um ponto realçado do assunto da consulta, e a data é a do achado." },
+
+    /* ---- Contactos — C07 (`contacts` + `contact_cases`), cada um com o seu assunto (E1, E2) ---- */
+    { id: "K0", coluna: "contactos", tipo: "C07", cor: "laranja", curto: "Urgência", rotulo: "Urgência, noutra instituição",
+      data: { dia: "2025-03-01", precisao: "mes" }, origem: { caso: 1 }, registadoEm: "K1",
+      contacto: { assunto: "urgência (de fora)", onde: "outra instituição", quem: "registado pelo cirurgião" },
+      nota: "Foi à urgência depois da torção; não sabe o dia.",
+      regra: "«Março de 2025» cruza o início do caso: fica dentro do caso (decisão do dono, 12/12). A ordem em relação à torção não se sabe." },
+    { id: "K1", coluna: "contactos", tipo: "C07", cor: "laranja", curto: "1.ª consulta", rotulo: "1.ª consulta de joelho",
+      data: { dia: "2025-03-20", precisao: "dia" }, origem: { caso: 1 },
+      contacto: { assunto: "1.ª consulta de joelho (comum da área)", onde: "cá", quem: "cirurgião" },
+      regra: "Antes do protocolo, o assunto vem do comum da área (E2)." },
+    { id: "K2", coluna: "contactos", tipo: "C07", cor: "passagem", curto: "Retorno", rotulo: "Retorno de joelho: a reavaliação",
+      data: { dia: "2025-05-06", precisao: "dia" }, origem: { caso: 1 },
+      contacto: { assunto: "retorno de joelho (comum da área)", onde: "cá", quem: "cirurgião" },
+      regra: "A consulta de passagem: a RM é vista aqui; com o exame físico dá o diagnóstico, e o médico ativa o protocolo." },
+    { id: "K3", coluna: "contactos", tipo: "C07", cor: "azul", curto: "Pré-op", rotulo: "Consulta pré-operatória da reconstrução do LCA",
+      data: { dia: "2025-09-02", precisao: "dia" }, origem: { caso: 1 },
+      contacto: { assunto: "pré-operatório (consulta do protocolo)", onde: "cá", quem: "cirurgião" } },
+    { id: "KT", coluna: "contactos", tipo: "C07", cor: "azul", curto: "Telefonema", rotulo: "Telefonema: data da cirurgia",
+      data: { dia: "2025-09-03", precisao: "dia" }, origem: { caso: 1 },
+      contacto: { assunto: "agendamento", onde: "cá, por telefone", quem: "administrativa" },
+      nota: "Combinada a hora de entrada e o jejum." },
+    { id: "K4", coluna: "contactos", tipo: "C07", cor: "azul", curto: "2 semanas", rotulo: "Pós-reconstrução do LCA · 2 semanas",
+      data: { dia: "2025-09-30", precisao: "dia" }, origem: { caso: 1 },
+      contacto: { assunto: "consulta das 2 semanas (protocolo)", onde: "cá", quem: "cirurgião", alvo: "2025-09-30" } },
+    { id: "K5", coluna: "contactos", tipo: "C07", cor: "azul", curto: "6 semanas", rotulo: "Pós-reconstrução do LCA · 6 semanas",
+      data: { dia: "2025-10-28", precisao: "dia" }, origem: { caso: 1 },
+      contacto: { assunto: "consulta das 6 semanas (protocolo)", onde: "cá", quem: "cirurgião", alvo: "2025-10-28" } },
+    { id: "K6", coluna: "contactos", tipo: "C07", cor: "azul", curto: "6 meses", rotulo: "Pós-reconstrução do LCA · 6 meses",
+      data: { dia: "2026-03-17", precisao: "dia" }, origem: { caso: 1 },
+      contacto: { assunto: "consulta dos 6 meses (protocolo)", onde: "cá", quem: "cirurgião", alvo: "2026-03-16" } },
+    { id: "K7", coluna: "contactos", tipo: "C07", cor: "azul", curto: "1 ano", rotulo: "Pós-reconstrução do LCA · 1 ano",
+      data: { dia: "2026-09-15", precisao: "dia" }, origem: { caso: 1 },
+      contacto: { assunto: "consulta de 1 ano (protocolo)", onde: "cá", quem: "cirurgião", alvo: "2026-09-16" },
+      regra: "Aqui deu-se a alta da consulta (C12), que fecha o caso 1." },
+
+    /* ---- PROMs — C11 (as respostas são do contrato C, #5042; ainda não existem no `main`) ---- */
+    { id: "P0", coluna: "proms", tipo: "C11", cor: "laranja", curto: "Geral", rotulo: "Questionário geral (EQ-5D-5L)",
+      data: { dia: "2025-03-20", precisao: "dia" }, estado: "respondido", valor: "índice 0,71 · escala visual 60",
+      origem: { caso: 1 }, registadoEm: "K1",
+      regra: "Um questionário geral é da pessoa: lê-se em todas as articulações dela e pode servir de base a um caso novo (dono, 3/12)." },
+    { id: "P1", coluna: "proms", tipo: "C11", cor: "azul", curto: "Pré-op", rotulo: "KOOS e IKDC · pré-operatório",
+      data: { dia: "2025-09-02", precisao: "dia" }, estado: "respondido", valor: "IKDC subjetivo 47,1 · KOOS em 5 subescalas",
+      origem: { caso: 1 }, registadoEm: "K3", registo: "respondido pelo doente, pela ligação" },
+    { id: "P2", coluna: "proms", tipo: "C11", cor: "azul", curto: "1", rotulo: "KOOS e IKDC · momento 1",
+      data: { dia: "2025-09-30", precisao: "dia" }, estado: "incompleto", valor: "faltam 3 itens: sem pontuação",
+      origem: { caso: 1 }, registadoEm: "K4", registo: "respondido pelo doente, pela ligação",
+      regra: "Um PROM incompleto fica sem pontuação: a app não inventa o que falta." },
+    { id: "P3", coluna: "proms", tipo: "C11", cor: "azul", curto: "2", rotulo: "KOOS e IKDC · momento 2",
+      data: { dia: "2026-03-17", precisao: "dia" }, estado: "respondido", valor: "IKDC subjetivo 78,2 · KOOS em 5 subescalas",
+      origem: { caso: 1 }, registadoEm: "K6", registo: "respondido pelo doente, pela ligação" },
+    { id: "P4", coluna: "proms", tipo: "C11", cor: "azul", curto: "3", rotulo: "KOOS e IKDC · momento 3",
+      data: { dia: "2026-09-15", precisao: "dia" }, estado: "respondido", valor: "IKDC subjetivo 88,5 · KOOS em 5 subescalas",
+      origem: { caso: 1 }, registadoEm: "K7", registo: "respondido pelo doente, pela ligação" },
+
+    /* ---- Exame físico — C08 (registos por passo/cartão, presos ao contacto; contrato #5039) ---- */
+    { id: "F1", coluna: "exame", tipo: "C08", cor: "laranja", curto: "Geral", rotulo: "Exame do joelho · 1.ª consulta",
+      data: { dia: "2025-03-20", precisao: "dia" }, origem: { caso: 1 }, registadoEm: "K1",
+      realce: "Assunto: 1.ª consulta de joelho. 8 pontos realçados; o resto do exame fica disponível.",
+      nota: "Derrame moderado. Dor na interlinha lateral. Mobilidade de 10 a 100 graus." },
+    { id: "F2", coluna: "exame", tipo: "C08", cor: "passagem", curto: "Específico", rotulo: "Exame do LCA · retorno",
+      data: { dia: "2025-05-06", precisao: "dia" }, origem: { caso: 1 }, registadoEm: "K2",
+      realce: "Assunto: retorno de joelho. 6 pontos realçados; 1 preenchido fora do assunto (a marcha), que conta igual.",
+      nota: "Lachman 2+, sem ponto final firme. Pivot-shift presente. Sem derrame. Mobilidade completa.",
+      regra: "O assunto realça, nunca restringe: o que se preenche fora do assunto guarda-se e conta igual (E7, E7-a)." },
+    { id: "F3", coluna: "exame", tipo: "C08", cor: "azul", curto: "Específico", rotulo: "Exame · pré-operatório",
+      data: { dia: "2025-09-02", precisao: "dia" }, origem: { caso: 1 }, registadoEm: "K3",
+      realce: "Assunto: pré-operatório do protocolo. 6 pontos realçados.", nota: "Sem alterações desde o retorno." },
+    { id: "F4", coluna: "exame", tipo: "C08", cor: "azul", curto: "Específico", rotulo: "Exame · 2 semanas",
+      data: { dia: "2025-09-30", precisao: "dia" }, origem: { caso: 1 }, registadoEm: "K4",
+      realce: "Assunto: consulta das 2 semanas. 7 pontos realçados, incluindo o rastreio pós-operatório.", nota: "Feridas sem sinais inflamatórios. Flexão a 85 graus." },
+    { id: "F5", coluna: "exame", tipo: "C08", cor: "azul", curto: "Específico", rotulo: "Exame · 6 semanas",
+      data: { dia: "2025-10-28", precisao: "dia" }, origem: { caso: 1 }, registadoEm: "K5",
+      realce: "Assunto: consulta das 6 semanas. 7 pontos realçados.", nota: "Flexão a 120 graus. Marcha sem canadianas." },
+    { id: "F6", coluna: "exame", tipo: "C08", cor: "azul", curto: "Específico", rotulo: "Exame · 6 meses",
+      data: { dia: "2026-03-17", precisao: "dia" }, origem: { caso: 1 }, registadoEm: "K6",
+      realce: "Assunto: consulta dos 6 meses. 6 pontos realçados.", nota: "Lachman negativo. Mobilidade completa." },
+    { id: "F7", coluna: "exame", tipo: "C08", cor: "azul", curto: "Específico", rotulo: "Exame · 1 ano",
+      data: { dia: "2026-09-15", precisao: "dia" }, origem: { caso: 1 }, registadoEm: "K7",
+      realce: "Assunto: consulta de 1 ano. 6 pontos realçados.", nota: "Pivot-shift negativo. Sem derrame." },
+
+    /* ---- Exames — C09/C10; três momentos (E3): pedido, feito, visto. Desenha-se na data em que foi feito ---- */
+    { id: "X0", coluna: "exames", tipo: "C09", cor: "laranja", curto: "Radiografia", rotulo: "Radiografia da urgência (de fora)",
+      data: null, origem: { caso: 1 }, registadoEm: "K1", nota: "O doente trouxe o relatório, sem data.",
+      regra: "Sem data: fica à parte, fora da linha do tempo; nunca no princípio nem no fim." },
+    { id: "X1", coluna: "exames", tipo: "C09", cor: "laranja", curto: "RM", rotulo: "Ressonância magnética do joelho direito",
+      data: { dia: "2025-04-01", precisao: "mes" }, estado: "vista", origem: { caso: 1 }, registadoEm: "K2",
+      ligacoes: [{ tipo: "pedida em", para: "K1" }, { tipo: "vista em", para: "K2" }],
+      nota: "Feita noutra instituição; o doente não sabe o dia.",
+      regra: "Aparece na data em que foi feita, ligada a quem a pediu e a onde foi vista (E3). A data aproximada desenha-se como intervalo." },
+    { id: "X2", coluna: "exames", tipo: "C09", cor: "azul", curto: "Radiografia", rotulo: "Radiografia depois da cirurgia",
+      data: { dia: "2025-09-30", precisao: "dia" }, estado: "vista", origem: { caso: 1 }, registadoEm: "K4",
+      ligacoes: [{ tipo: "pedida em", para: "K4" }, { tipo: "vista em", para: "K4" }] },
+
+    /* ---- Diagnósticos — C02 (`case_diagnoses`, presos ao acontecimento; E4: ligações feitas pelo médico) ---- */
+    { id: "D1", coluna: "diagnosticos", tipo: "C02", cor: "azul", curto: "Rotura do LCA", rotulo: "Rotura do ligamento cruzado anterior, joelho direito",
+      data: { dia: "2025-05-06", precisao: "dia" }, estado: "confirmado", origem: { caso: 1 }, registadoEm: "K2",
+      ligacoes: [{ tipo: "preso a", para: "A1" }, { tipo: "baseado em", para: "X1" }, { tipo: "baseado em", para: "F2" }],
+      regra: "Preso ao trauma que o provocou. As ligações à RM e ao exame são as que o médico fez; a app não as infere (E4)." },
+    { id: "D2", coluna: "diagnosticos", tipo: "C02", cor: "azul", curto: "Menisco medial", rotulo: "Lesão do menisco medial",
+      data: { dia: "2025-05-06", precisao: "dia" }, estado: "suspeita", origem: { caso: 1 }, registadoEm: "K2",
+      ligacoes: [{ tipo: "preso a", para: "A1" }, { tipo: "baseado em", para: "X1" }] },
+    { id: "D3", coluna: "diagnosticos", tipo: "C02", cor: "azul", curto: "Menisco medial", rotulo: "Lesão do menisco medial",
+      data: { dia: "2025-09-16", precisao: "dia" }, estado: "afastado", origem: { caso: 1 }, registadoEm: "S1",
+      ligacoes: [{ tipo: "afasta", para: "D2" }],
+      regra: "O afastado fica na lista, com a data e quem o afastou." },
+
+    /* ---- Protocolo — ativado pelo médico, preso a um ato com o seu dia 0 (contrato do protocolo aplicado) ---- */
+    { id: "PR", coluna: "protocolo", tipo: "C04", cor: "protocolo", curto: "Reconstrução do LCA", rotulo: "Protocolo: reconstrução do LCA",
+      data: { dia: "2025-05-06", precisao: "dia" }, fim: { dia: "2026-09-15", precisao: "dia" }, estado: "ativado",
+      origem: { caso: 1 }, registadoEm: "K2", ligacoes: [{ tipo: "a partir de", para: "D1" }, { tipo: "dia 0 no ato", para: "S1" }],
+      marcos: [{ dia: "2025-05-06", texto: "ativado pelo médico", contacto: "K2" }, { dia: "2025-09-16", texto: "dia 0: a cirurgia" }],
+      regra: "Ativou-o o médico; a app não ativa nada sozinha. Daí em diante, o protocolo define as consultas, os PROMs, o exame, os exercícios, as restrições e o desporto." },
+
+    /* ---- Plano de exercícios — períodos do protocolo, contados do dia 0 ---- */
+    { id: "E1", coluna: "exercicios", tipo: "C04", cor: "azul", curto: "Pré-habilitação", rotulo: "Pré-habilitação",
+      data: { dia: "2025-05-06", precisao: "dia" }, fim: { dia: "2025-09-15", precisao: "dia" }, origem: { caso: 1 }, registadoEm: "K2",
+      ligacoes: [{ tipo: "do protocolo", para: "PR" }] },
+    { id: "E2", coluna: "exercicios", tipo: "C04", cor: "azul", curto: "Fisioterapia", rotulo: "Fisioterapia supervisionada (semanas 0 a 16)",
+      data: { dia: "2025-09-17", precisao: "dia" }, fim: { dia: "2026-01-06", precisao: "dia" }, origem: { caso: 1 }, registo: "definido pelo protocolo, contado do dia 0",
+      ligacoes: [{ tipo: "do protocolo", para: "PR" }] },
+    { id: "E3", coluna: "exercicios", tipo: "C04", cor: "azul", curto: "Autónomo", rotulo: "Programa autónomo",
+      data: { dia: "2026-01-06", precisao: "dia" }, fim: { dia: "2026-09-15", precisao: "dia" }, origem: { caso: 1 }, registo: "definido pelo protocolo, contado do dia 0",
+      ligacoes: [{ tipo: "do protocolo", para: "PR" }] },
+
+    /* ---- Lista — C12 (os factos do #5038: proposta, inscrição, planeada, confirmada; #5037) ---- */
+    { id: "L1", coluna: "lista", tipo: "C12", cor: "azul", curto: "Lista de espera", rotulo: "Reconstrução do LCA: da proposta à cirurgia",
+      data: { dia: "2025-05-06", precisao: "dia" }, fim: { dia: "2025-09-16", precisao: "dia" }, estado: "operado",
+      origem: { caso: 1 }, registadoEm: "K2", ligacoes: [{ tipo: "para o ato", para: "S1" }],
+      marcos: [
+        { dia: "2025-05-06", texto: "proposta cirúrgica", contacto: "K2" },
+        { dia: "2025-05-09", texto: "inscrição oficial, pela administrativa" },
+        { dia: "2025-08-20", texto: "planeada" },
+        { dia: "2025-09-02", texto: "confirmada pelo hospital" },
+        { dia: "2025-09-16", texto: "operado" }
+      ],
+      regra: "Antes de o hospital confirmar, a cirurgia aparece como «planeada», nunca como «marcada»." },
+
+    /* ---- Procedimentos — C05 (`case_surgeries.performed_on`; como: planeado · mudou na sala · acrescentado) ---- */
+    { id: "S1", coluna: "procedimentos", tipo: "C05", cor: "azul", curto: "Recon. LCA", rotulo: "Reconstrução do LCA com enxerto de isquiotibiais",
+      data: { dia: "2025-09-16", precisao: "dia" }, estado: "feita, como planeada", origem: { caso: 1 }, registo: "relato cirúrgico, no próprio dia",
+      nota: "Menisco medial íntegro à artroscopia." },
+
+    /* ---- Restrições — etapas «só até», contadas do dia 0 (peça 3 da #3014) ---- */
+    { id: "R1", coluna: "restricoes", tipo: "C04", cor: "azul", curto: "Carga + canadianas", rotulo: "Carga parcial com canadianas, só até à semana 4",
+      data: { dia: "2025-09-16", precisao: "dia" }, fim: { dia: "2025-10-14", precisao: "dia" }, origem: { caso: 1 }, registo: "definida pelo protocolo, contada do dia 0",
+      ligacoes: [{ tipo: "do protocolo", para: "PR" }],
+      marcos: [{ dia: "2025-09-30", texto: "semana 2: carga total, ainda com canadianas" }] },
+    { id: "R2", coluna: "restricoes", tipo: "C04", cor: "azul", curto: "Flexão ≤ 90°", rotulo: "Flexão até 90 graus, só até à semana 2",
+      data: { dia: "2025-09-16", precisao: "dia" }, fim: { dia: "2025-09-30", precisao: "dia" }, origem: { caso: 1 }, registo: "definida pelo protocolo, contada do dia 0",
+      ligacoes: [{ tipo: "do protocolo", para: "PR" }] },
+
+    /* ---- Desporto — o nível de antes, o restrito e o regresso (P399; a bicicleta é um tipo de desporto) ---- */
+    { id: "DS0", coluna: "desporto", tipo: "C03", cor: "verde", curto: "Futebol", rotulo: "Futebol amador, duas vezes por semana (o nível de antes)",
+      data: { dia: "2015-01-01", precisao: "ano" }, fim: { dia: "2025-03-08", precisao: "dia" }, origem: { antecedente: true }, registadoEm: "K1",
+      regra: "Antes do início do caso: fica como antecedente, fora da faixa do caso. Começou em 2015, sem mês: o início é um intervalo." },
+    { id: "DS1", coluna: "desporto", tipo: "C04", cor: "vermelho", curto: "Futebol restrito", rotulo: "Futebol: restrito",
+      data: { dia: "2025-09-16", precisao: "dia" }, fim: { dia: "2026-08-01", precisao: "mes" }, origem: { caso: 1 }, registo: "definido pelo protocolo, contado do dia 0",
+      ligacoes: [{ tipo: "do protocolo", para: "PR" }] },
+    { id: "DS2", coluna: "desporto", tipo: "C04", cor: "azul", curto: "Bicicleta", rotulo: "Bicicleta (a partir da semana 12)",
+      data: { dia: "2025-12-09", precisao: "dia" }, fim: { dia: "2026-03-17", precisao: "dia" }, origem: { caso: 1 }, registo: "definida pelo protocolo, contada do dia 0",
+      ligacoes: [{ tipo: "do protocolo", para: "PR" }] },
+    { id: "DS3", coluna: "desporto", tipo: "C04", cor: "verde", curto: "Futebol", rotulo: "Futebol: regresso, sem restrições",
+      data: { dia: "2026-08-01", precisao: "mes" }, fim: { aberto: "ainda não acabou" }, origem: { caso: 1 }, registadoEm: "K7",
+      nota: "Voltou a jogar em agosto; não sabe o dia.",
+      regra: "Começou em agosto, sem dia (intervalo), e ainda não acabou." }
+  ]
+};
+</script>
+<script id="cr-codigo">
+/* =====================================================================================================
+   Cronologia da articulação — o comportamento. Lê CRONOLOGIA_EXEMPLO e monta-se em cada [data-cronologia].
+   Sem bibliotecas, sem pedidos à rede, sem variáveis globais além do objeto de dados.
+   D5: mostra o que foi registado, por quem e quando; não tira conclusões nem destaca nada por regra.
+   ===================================================================================================== */
+(function () {
+  "use strict";
+  if (typeof CRONOLOGIA_EXEMPLO === "undefined") return;
+
+  /* ---- O ecrã: as 13 colunas do esquema do dono e as vistas por papel (E6). Configuração do ecrã, não do caso ---- */
+  const COLUNAS = [
+    { id: "trauma", nome: "Trauma", i: "O acontecimento clínico (C01): o que foi, o mecanismo, a energia. O acontecimento de início abre o caso." },
+    { id: "queixas", nome: "Queixas", i: "Períodos, cada um preso a um acontecimento. Em cada contacto regista-se o estado: mantém, melhor ou pior; «resolvida» fecha o período (E5-a)." },
+    { id: "contactos", nome: "Contactos", i: "Consultas, telefonemas e contactos de fora (C07), cada um com o seu assunto. Antes do protocolo, o assunto vem do comum da área; depois, das consultas do protocolo, com data-alvo (E2)." },
+    { id: "proms", nome: "PROMs", i: "Fotografias no tempo (C11). O geral é da pessoa e lê-se em todas as articulações dela; os específicos respondem aos momentos do protocolo." },
+    { id: "exame", nome: "Exame físico", i: "Todo disponível (C08). O assunto do contacto só realça os seus pontos; o que se preenche fora do assunto conta igual (E7, E7-a)." },
+    { id: "exames", nome: "Exames", i: "Três momentos (E3): pedido num contacto, feito numa data que pode ser aproximada, visto noutro contacto. Desenha-se na data em que foi feito." },
+    { id: "diagnosticos", nome: "Diagnósticos", i: "Registados num contacto e presos ao acontecimento (C02). As ligações aos exames e achados são as que o médico fez; a app não as cria (E4)." },
+    { id: "protocolo", nome: "Protocolo", i: "Ativado pelo médico, preso a um ato com o seu dia 0. Daí em diante define as consultas, os PROMs, o exame, os exercícios, as restrições e o desporto." },
+    { id: "exercicios", nome: "Plano de exercícios", i: "Períodos definidos pelo protocolo, contados do dia 0." },
+    { id: "lista", nome: "Lista", i: "A proposta, a inscrição, «planeada» e «confirmada» (C12). Antes de o hospital confirmar, nunca «marcada»." },
+    { id: "procedimentos", nome: "Procedimentos", i: "A cirurgia feita e como (C05): como planeada, mudou na sala ou acrescentado." },
+    { id: "restricoes", nome: "Restrições", i: "Carga, canadianas, amplitude: etapas «só até», contadas do dia 0." },
+    { id: "desporto", nome: "Desporto", i: "O nível de antes, o desporto restrito e o regresso. A bicicleta é um tipo de desporto." }
+  ];
+  const PAPEIS = [
+    { id: "cirurgiao", nome: "Cirurgião", txt: "vê tudo", colunas: COLUNAS.map(c => c.id), textoLivre: true },
+    { id: "fisio", nome: "Fisioterapeuta", txt: "a vista de reabilitação", colunas: ["queixas", "proms", "exercicios", "restricoes", "desporto"], textoLivre: true },
+    { id: "admin", nome: "Administrativa", txt: "contactos, lista e procedimentos; sem o texto livre", colunas: ["contactos", "lista", "procedimentos"], textoLivre: false }
+  ];
+
+  /* ---- Datas com precisão (#5044 §4; E1-b4): um período; ordena-se pelo 1.º dia; mostra-se como foi escrita ---- */
+  const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const MES3 = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const dn = s => { const p = s.split("-").map(Number); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5); };
+  const dt = n => new Date(n * 864e5);
+  function periodo(d) {
+    const n = dn(d.dia), x = dt(n), a = x.getUTCFullYear(), m = x.getUTCMonth();
+    if (d.precisao === "semana") return [n, n + 6];
+    if (d.precisao === "mes") return [n, Math.round(Date.UTC(a, m + 1, 1) / 864e5) - 1];
+    if (d.precisao === "ano") return [n, Math.round(Date.UTC(a + 1, 0, 1) / 864e5) - 1];
+    return [n, n];
+  }
+  const diaLongo = n => { const x = dt(n); return x.getUTCDate() + " de " + MESES[x.getUTCMonth()] + " de " + x.getUTCFullYear(); };
+  const diaCurto = n => { const x = dt(n); return x.getUTCDate() + " " + MES3[x.getUTCMonth()] + " " + x.getUTCFullYear(); };
+  function escrita(d) {
+    if (!d) return "sem data";
+    const n = dn(d.dia), x = dt(n);
+    if (d.precisao === "semana") return "semana de " + diaLongo(n);
+    if (d.precisao === "mes") return MESES[x.getUTCMonth()] + " de " + x.getUTCFullYear();
+    if (d.precisao === "ano") return String(x.getUTCFullYear());
+    return diaLongo(n);
+  }
+  function entre(d) {
+    const p = periodo(d), a = dt(p[0]), b = dt(p[1]);
+    if (a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth())
+      return "entre " + a.getUTCDate() + " e " + b.getUTCDate() + " de " + MESES[a.getUTCMonth()] + " de " + a.getUTCFullYear();
+    return "entre " + diaLongo(p[0]) + " e " + diaLongo(p[1]);
+  }
+  const aprox = d => d && d.precisao !== "dia";
+  function duracao(d) {
+    if (d < 14) return d + (d === 1 ? " dia" : " dias");
+    if (d < 60) return Math.round(d / 7) + " semanas";
+    if (d < 350) return Math.round(d / 30.44) + " meses";
+    const a = Math.round(d / 365.25); return a === 1 ? "1 ano" : a + " anos";
+  }
+
+  /* ---- A escala do tempo: linear onde há registos; os intervalos longos sem nada encolhem, com a marca de corte ---- */
+  const K = 3.2, MIN = 24, LIMIAR = 42, ALT_CORTE = 50, TOPO = 22, FUNDO = 30;
+  function construirEscala(D) {
+    const ks = new Set([dn(D.hoje)]);
+    D.entradas.forEach(e => {
+      if (!e.data) return;
+      periodo(e.data).forEach(n => ks.add(n));
+      if (e.fim && e.fim.dia) periodo(e.fim).forEach(n => ks.add(n));
+      (e.marcos || []).forEach(m => ks.add(dn(m.dia)));
+    });
+    const k = Array.from(ks).sort((a, b) => a - b), segs = [];
+    let y = TOPO;
+    for (let i = 0; i < k.length - 1; i++) {
+      const a = k[i], b = k[i + 1], d = b - a, corte = d > LIMIAR, h = corte ? ALT_CORTE : Math.max(MIN, d * K);
+      segs.push({ a, b, y0: y, y1: y + h, corte }); y += h;
+    }
+    return {
+      segs, primeiro: k[0], ultimo: k[k.length - 1], altura: y + FUNDO,
+      y(n) {
+        if (n <= k[0]) return TOPO;
+        for (const s of segs) if (n <= s.b) return s.y0 + (n - s.a) / (s.b - s.a) * (s.y1 - s.y0);
+        return y;
+      },
+      emCorte(n) { return segs.some(s => s.corte && n > s.a && n < s.b); }
+    };
+  }
+
+  function el(tag, at, ...filhos) {
+    const e = document.createElement(tag);
+    for (const k in at || {}) { if (at[k] === null || at[k] === undefined || at[k] === false) continue; if (k === "style") e.style.cssText = at[k]; else e.setAttribute(k, at[k]); }
+    for (const f of filhos) if (f !== null && f !== undefined && f !== false) e.append(f);
+    return e;
+  }
+
+  function montar(raiz, D) {
+    raiz.classList.add("cr-root");
+    raiz.textContent = "";
+    const porId = new Map(D.entradas.map(e => [e.id, e]));
+    const colNome = id => (COLUNAS.find(c => c.id === id) || {}).nome || id;
+    const refs = D.referencias.map(r => Object.assign({}, r, { dia: dn(porId.get(r.entrada).data.dia) }));
+    const diaTrauma = refs[0].dia, diaCirurgia = refs[1].dia;
+    const caso = n => D.casos.find(c => c.numero === n);
+    const registadosEm = new Map(), ligados = new Map();
+    const juntar = (m, a, b) => { if (!m.has(a)) m.set(a, new Set()); m.get(a).add(b); };
+    D.entradas.forEach(e => {
+      if (e.registadoEm) juntar(registadosEm, e.registadoEm, e.id);
+      (e.ligacoes || []).forEach(l => { juntar(ligados, e.id, l.para); juntar(ligados, l.para, e.id); });
+    });
+    const escala = construirEscala(D);
+    const est = { papel: PAPEIS[0], visiveis: new Set(PAPEIS[0].colunas), fixo: null, aberto: null };
+    const nos = new Map();
+
+    function relativa(n) {
+      if (n === diaCirurgia) return "o dia da cirurgia (dia 0)";
+      if (n > diaCirurgia) return duracao(n - diaCirurgia) + " depois da cirurgia";
+      if (n === diaTrauma) return "o dia do trauma";
+      if (n > diaTrauma) return duracao(n - diaTrauma) + " depois do trauma";
+      return duracao(diaTrauma - n) + " antes do trauma";
+    }
+
+    /* -- Barra de cima -- */
+    const seg = el("div", { class: "cr-seg", role: "group", "aria-label": "Vista por papel" });
+    const papelTxt = el("span", { class: "cr-papel-txt" });
+    PAPEIS.forEach(p => {
+      const b = el("button", { type: "button", "aria-pressed": "false" }, p.nome);
+      b.addEventListener("click", () => { est.papel = p; est.visiveis = new Set(p.colunas); sincronizar(); desenhar(); });
+      seg.append(b);
+    });
+    raiz.append(el("div", { class: "cr-linha" }, el("span", { class: "cr-rot" }, "Vista por papel"), seg, papelTxt,
+      el("span", { class: "cr-inventado" }, D.inventado ? "Caso inventado · sem dados de doentes" : "")));
+
+    const chips = el("div", { class: "cr-chips", role: "group", "aria-label": "Colunas à vista" });
+    COLUNAS.forEach(c => {
+      const b = el("button", { type: "button", class: "cr-chip", "data-col": c.id, "aria-pressed": "false" }, c.nome);
+      b.addEventListener("click", () => { if (est.visiveis.has(c.id)) est.visiveis.delete(c.id); else est.visiveis.add(c.id); sincronizar(); desenhar(); });
+      chips.append(b);
+    });
+    const todas = el("button", { type: "button", class: "cr-chip cr-todas" }, "Abrir todas");
+    todas.addEventListener("click", () => { est.visiveis = new Set(COLUNAS.map(c => c.id)); sincronizar(); desenhar(); });
+    chips.append(todas);
+    raiz.append(el("div", { class: "cr-linha" }, el("span", { class: "cr-rot" }, "Colunas"), chips));
+
+    const sw = (cls, txt, style) => el("span", {}, el("i", { class: "cr-sw " + cls, style }), txt);
+    const como = el("details", { class: "cr-como" },
+      el("summary", {}, el("span", { class: "cr-i", "aria-hidden": "true" }, "i"), "Como ler"),
+      el("ul", {},
+        el("li", {}, "O tempo corre de cima para baixo; cada coluna é uma dimensão da articulação."),
+        el("li", {}, "As duas linhas marcam o trauma e a cirurgia, o dia 0 do protocolo."),
+        el("li", {}, "A faixa fina à esquerda é o caso, do acontecimento de início à alta. O que fica fora dela é antecedente."),
+        el("li", {}, "Os intervalos longos sem registos encolhem; a marca de corte diz quanto tempo ficou de fora."),
+        el("li", {}, "Uma data aproximada desenha-se como intervalo (o tracejado à esquerda, ou a ponta esbatida de uma barra), ordena-se pelo primeiro dia possível e mostra-se como foi escrita."),
+        el("li", {}, "As cores são as do esquema do dono: dizem de onde vem a entrada, nunca se está bem ou mal."),
+        el("li", {}, "Passe o rato ou toque numa entrada para ver o pormenor; um toque fixa-o. Esc fecha.")));
+    raiz.append(el("div", { class: "cr-legenda" },
+      sw("cr-laranja", "da articulação, antes do protocolo"),
+      sw("cr-azul", "definido pelo protocolo ativado"),
+      sw("cr-passagem", "a consulta de passagem"),
+      sw("cr-verde", "desporto livre"),
+      sw("cr-vermelho", "desporto restrito"),
+      sw("cr-sw-aprox", "data aproximada", "background:repeating-linear-gradient(180deg,var(--t3) 0 3px,transparent 3px 6px)"),
+      sw("cr-sw-corte", "corte no tempo", "background:var(--s4);border-top:1px solid var(--t3);border-bottom:1px solid var(--t3)"),
+      como));
+
+    /* -- O quadro -- */
+    const scroll = el("div", { class: "cr-scroll", role: "region", "aria-label": "Cronologia do joelho " + D.chave.valor, tabindex: "0" });
+    const grade = el("div", { class: "cr-grade" });
+    scroll.append(grade);
+    raiz.append(scroll);
+    const semData = el("div", { class: "cr-semdata" });
+    raiz.append(semData);
+    const pop = el("div", { class: "cr-pop", hidden: "", role: "dialog", "aria-live": "polite" });
+    raiz.append(pop);
+    let pista = null, fios = null;
+
+    function sincronizar() {
+      seg.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(PAPEIS[i] === est.papel)));
+      papelTxt.textContent = est.papel.txt + " · " + est.visiveis.size + " de " + COLUNAS.length + " colunas";
+      chips.querySelectorAll("[data-col]").forEach(b => b.setAttribute("aria-pressed", String(est.visiveis.has(b.dataset.col))));
+    }
+
+    function botao(e, cls) {
+      const quando = e.data ? escrita(e.data) : "sem data";
+      const b = el("button", { type: "button", class: "cr-ent " + cls + " cr-" + e.cor, "data-id": e.id, "aria-label": colNome(e.coluna) + ": " + e.rotulo + ", " + quando });
+      b.addEventListener("mouseenter", () => { if (!est.fixo) abrir(e.id, b); });
+      b.addEventListener("mouseleave", () => { if (!est.fixo) fechar(); });
+      b.addEventListener("focus", () => { if (!est.fixo) abrir(e.id, b); });
+      b.addEventListener("blur", () => { setTimeout(() => { if (!est.fixo && !pop.contains(document.activeElement)) fechar(); }, 0); });
+      b.addEventListener("click", ev => { ev.stopPropagation(); if (est.fixo === e.id) { fechar(true); } else { est.fixo = e.id; abrir(e.id, b); } });
+      nos.set(e.id, b);
+      return b;
+    }
+
+    function desenhar() {
+      const larg = scroll.clientWidth;
+      if (!larg) return;
+      fechar(true);
+      nos.clear();
+      const vis = COLUNAS.filter(c => est.visiveis.has(c.id));
+      const estreito = larg < 600, gut = estreito ? 68 : 82;
+      const W = Math.max(estreito ? 88 : 100, Math.min(250, Math.floor((larg - gut - 2) / Math.max(1, vis.length))));
+      const pw = Math.max(vis.length * W, estreito ? 200 : 300), H = escala.altura;
+      const colX = new Map(vis.map((c, i) => [c.id, i * W]));
+      const sl = scroll.scrollLeft, st = scroll.scrollTop;
+      grade.textContent = "";
+
+      const cab = el("div", { class: "cr-cab" }, el("div", { class: "cr-canto", style: "width:" + gut + "px" }, "Tempo ↓"));
+      vis.forEach(c => {
+        const bi = el("button", { type: "button", class: "cr-i", "aria-label": "O que é a coluna " + c.nome }, "i");
+        bi.addEventListener("click", ev => { ev.stopPropagation(); est.fixo = "col:" + c.id; abrirColuna(c, bi); });
+        cab.append(el("div", { class: "cr-col-cab", style: "width:" + W + "px" }, el("span", {}, c.nome), bi));
+      });
+      const regua = el("div", { class: "cr-regua", style: "width:" + gut + "px;height:" + H + "px" });
+      pista = el("div", { class: "cr-pista", style: "width:" + pw + "px;height:" + H + "px;" +
+        "background-image:repeating-linear-gradient(90deg,transparent 0 " + (W - 1) + "px,var(--bdr) " + (W - 1) + "px " + W + "px)," +
+        "repeating-linear-gradient(90deg,transparent 0 " + W + "px,rgba(59,135,123,.035) " + W + "px " + (2 * W) + "px)" });
+      grade.append(cab, el("div", { class: "cr-corpo" }, regua, pista));
+      if (!vis.length) pista.append(el("div", { class: "cr-vazio" }, "Nenhuma coluna à vista. Escolha uma acima."));
+
+      // cortes
+      escala.segs.filter(s => s.corte).forEach(s => {
+        pista.append(el("div", { class: "cr-corte", style: "top:" + s.y0 + "px;height:" + (s.y1 - s.y0) + "px" }));
+        regua.append(el("div", { class: "cr-corte", style: "top:" + s.y0 + "px;height:" + (s.y1 - s.y0) + "px" }));
+        regua.append(el("div", { class: "cr-corte-rot", style: "top:" + (s.y0 + s.y1) / 2 + "px" }, "corte", el("span", {}, "≈ " + duracao(s.b - s.a))));
+      });
+      // meses
+      let ultTique = -99;
+      const x0 = dt(escala.primeiro);
+      for (let a = x0.getUTCFullYear(), m = x0.getUTCMonth() + 1; ; m++) {
+        if (m > 11) { m = 0; a++; }
+        const n = Math.round(Date.UTC(a, m, 1) / 864e5);
+        if (n > escala.ultimo) break;
+        if (escala.emCorte(n)) continue;
+        const y = escala.y(n);
+        if (y - ultTique < 18) continue;
+        ultTique = y;
+        regua.append(el("div", { class: "cr-tique", style: "top:" + y + "px" }, MES3[m] + " " + a));
+        pista.append(el("div", { class: "cr-guia", style: "top:" + y + "px" }));
+      }
+      // hoje
+      const yh = escala.y(dn(D.hoje));
+      pista.append(el("div", { class: "cr-hoje", style: "top:" + yh + "px" }));
+      regua.append(el("div", { class: "cr-tique", style: "top:" + (yh + 11) + "px" }, "hoje"));
+      // faixa de cada caso: do acontecimento de início à alta (#5044 §7)
+      D.casos.forEach(c => {
+        const y0 = escala.y(dn(porId.get(c.inicio).data.dia)), y1 = c.alta ? escala.y(dn(c.alta.dia)) : yh;
+        regua.append(el("div", { class: "cr-caso", style: "top:" + y0 + "px;height:" + (y1 - y0) + "px", title: "Caso " + c.numero }));
+        regua.append(el("div", { class: "cr-caso-rot", style: "top:" + (y0 + 30) + "px" }, "Caso " + c.numero));
+      });
+      // linhas de referência
+      refs.forEach(r => {
+        const y = escala.y(r.dia);
+        pista.append(el("div", { class: "cr-ref", style: "top:" + y + "px" }));
+        regua.append(el("div", { class: "cr-ref-rot", style: "top:" + y + "px" }, r.rotulo, r.sub ? el("small", {}, r.sub) : null));
+      });
+
+      // entradas, coluna a coluna, por ordem do tempo (a ordem da tecla Tab é a do tempo)
+      const aDesenhar = [];
+      vis.forEach(c => {
+        const x = colX.get(c.id), da = D.entradas.filter(e => e.coluna === c.id && e.data);
+        // períodos: em faixas lado a lado quando se sobrepõem
+        const faixas = da.filter(e => e.fim).map(e => {
+          const p = periodo(e.data), topo = escala.y(p[0]), iniFim = escala.y(p[1]);
+          let fundo, fimIni = null;
+          if (e.fim.aberto) fundo = yh; else { const q = periodo(e.fim); fimIni = escala.y(q[0]); fundo = escala.y(q[1]); }
+          return { e, topo, iniFim, fimIni, fundo: Math.max(fundo, topo + 24) };
+        }).sort((a, b) => a.topo - b.topo);
+        const fins = [];
+        faixas.forEach(g => { let k = fins.findIndex(f => f <= g.topo + 0.5); if (k < 0) { k = fins.length; fins.push(0); } fins[k] = g.fundo; g.k = k; });
+        const nf = Math.max(1, fins.length), gap = 3, lw = (W - 8 - gap * (nf - 1)) / nf;
+        faixas.forEach(g => {
+          const b = botao(g.e, "cr-faixa");
+          b.style.cssText = "left:" + (x + 4 + g.k * (lw + gap)) + "px;top:" + g.topo + "px;width:" + lw + "px;height:" + (g.fundo - g.topo) + "px";
+          if (lw < 96) b.classList.add("cr-vertical");
+          const hIni = g.iniFim - g.topo;
+          if (hIni > 1) b.append(el("span", { class: "cr-esb cr-esb-ini", style: "height:" + hIni + "px" }));
+          if (g.e.fim.aberto) b.append(el("span", { class: "cr-esb cr-esb-fim", style: "height:36px" }));
+          else if (g.fundo - g.fimIni > 1) b.append(el("span", { class: "cr-esb cr-esb-fim", style: "height:" + (g.fundo - g.fimIni) + "px" }));
+          (g.e.marcos || []).forEach(m => { const ym = escala.y(dn(m.dia)) - g.topo; if (ym > 3 && ym < g.fundo - g.topo - 3) b.append(el("span", { class: "cr-marca", style: "top:" + ym + "px" })); });
+          b.append(el("span", { class: "cr-txt", style: "padding-top:" + (Math.max(0, hIni) + (b.classList.contains("cr-vertical") ? 6 : 4)) + "px" }, g.e.curto, aprox(g.e.data) || aprox(g.e.fim) ? " ≈" : ""));
+          aDesenhar.push([g.topo, b]);
+        });
+        // pontos: empilham-se quando caem no mesmo sítio
+        let ult = -1e9;
+        da.filter(e => !e.fim).map(e => { const p = periodo(e.data); return { e, y: escala.y(p[0]), y1: escala.y(p[1]), ap: p[1] > p[0] }; })
+          .sort((a, b) => a.y - b.y).forEach(g => {
+            let topo = g.y - 11; if (topo < ult + 2) topo = ult + 2; ult = topo + 22;
+            const b = botao(g.e, "cr-ponto"), dx = g.ap ? 10 : 0;
+            b.style.cssText = "left:" + (x + 4 + dx) + "px;top:" + topo + "px;width:" + (W - 8 - dx) + "px";
+            b.append(el("span", { class: "cr-txt" }, g.e.curto));
+            if (g.ap) {
+              b.append(el("span", { class: "cr-aprox-sinal", "aria-hidden": "true" }, "≈"));
+              const banda = el("div", { class: "cr-banda", "data-id": g.e.id, style: "left:" + (x + 4) + "px;top:" + g.y + "px;height:" + Math.max(8, g.y1 - g.y) + "px" });
+              pista.append(banda);
+            }
+            aDesenhar.push([topo, b]);
+          });
+      });
+      aDesenhar.sort((a, b) => a[0] - b[0]).forEach(p => pista.append(p[1]));
+      fios = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      fios.setAttribute("class", "cr-fios"); fios.setAttribute("width", pw); fios.setAttribute("height", H); fios.setAttribute("aria-hidden", "true");
+      pista.append(fios);
+
+      // sem data: num bloco à parte, no fim (#5044 §4 e §7)
+      semData.textContent = "";
+      const sd = D.entradas.filter(e => !e.data && est.visiveis.has(e.coluna));
+      semData.hidden = !sd.length;
+      if (sd.length) {
+        semData.append(el("span", { class: "cr-rot" }, "Sem data"));
+        sd.forEach(e => { const b = botao(e, "cr-ponto"); b.append(el("span", { class: "cr-txt" }, colNome(e.coluna) + ": " + e.curto)); semData.append(b); });
+        semData.append(el("span", { class: "cr-semdata-nota" }, "fica fora da linha, nunca no princípio nem no fim"));
+      }
+      scroll.scrollLeft = sl; scroll.scrollTop = st;
+    }
+
+    /* -- O pormenor -- */
+    function ligacao(id, prefixo) {
+      const alvo = porId.get(id);
+      if (!alvo) return document.createTextNode(id);
+      const txt = (prefixo || "") + alvo.curto + (alvo.data ? " (" + (aprox(alvo.data) ? escrita(alvo.data) : diaCurto(dn(alvo.data.dia))) + ")" : "");
+      if (!nos.has(id)) return el("span", { class: "cr-mudo" }, txt + " · coluna escondida");
+      const b = el("button", { type: "button", class: "cr-lig" }, txt);
+      b.addEventListener("click", ev => { ev.stopPropagation(); const n = nos.get(id); est.fixo = id; n.scrollIntoView({ block: "nearest", inline: "nearest" }); abrir(id, n); });
+      return b;
+    }
+    function linha(dl, rot, ...v) { dl.append(el("dt", {}, rot), el("dd", {}, ...v)); }
+
+    function conteudo(e) {
+      const f = document.createDocumentFragment();
+      f.append(el("div", { class: "cr-pop-tipo" }, el("span", {}, colNome(e.coluna)), e.estado ? el("span", { class: "cr-estado" }, e.estado) : null));
+      f.append(el("div", { class: "cr-pop-tit" }, e.rotulo));
+      const dl = el("dl");
+      if (!e.data) linha(dl, "Quando", "sem data");
+      else if (e.fim) {
+        linha(dl, "Quando", "de " + escrita(e.data) + (e.fim.aberto ? "" : " a " + escrita(e.fim)));
+        if (e.fim.aberto) linha(dl, "Fim", e.fim.aberto);
+      } else linha(dl, "Quando", escrita(e.data));
+      if (e.data && aprox(e.data)) linha(dl, "Período", entre(e.data) + "; ordena-se pelo primeiro dia");
+      if (e.fim && e.fim.dia && aprox(e.fim)) linha(dl, "Fim", entre(e.fim));
+      if (e.data && !aprox(e.data)) linha(dl, "No tempo", relativa(dn(e.data.dia)));
+      if (e.contacto) {
+        linha(dl, "Assunto", e.contacto.assunto);
+        linha(dl, "Onde", e.contacto.onde);
+        linha(dl, "Quem", e.contacto.quem);
+        if (e.contacto.alvo) linha(dl, "Data-alvo", diaLongo(dn(e.contacto.alvo)));
+      }
+      if (e.valor) linha(dl, "Resultado", e.valor);
+      if (e.realce) linha(dl, "Assunto", e.realce);
+      if (e.origem) {
+        if (e.origem.antecedente) linha(dl, "Origem", "antecedente (antes do início do caso)");
+        else { const c = caso(e.origem.caso); linha(dl, "Origem", "caso " + c.numero + " · de " + diaCurto(dn(porId.get(c.inicio).data.dia)) + (c.alta ? " à alta, a " + diaCurto(dn(c.alta.dia)) : " · aberto")); }
+      }
+      if (e.registadoEm || e.registo) {
+        const quem = e.registadoEm && porId.get(e.registadoEm) && porId.get(e.registadoEm).contacto ? " · por: " + porId.get(e.registadoEm).contacto.quem : "";
+        linha(dl, "Registado em", e.registadoEm ? ligacao(e.registadoEm) : null, e.registadoEm && e.registo ? " · " : null, e.registo || null, quem);
+      }
+      (e.ligacoes || []).forEach(l => linha(dl, l.tipo[0].toUpperCase() + l.tipo.slice(1), ligacao(l.para)));
+      const aqui = registadosEm.get(e.id);
+      if (aqui && aqui.size) { const ul = el("ul"); aqui.forEach(id => ul.append(el("li", {}, colNome(porId.get(id).coluna) + ": ", ligacao(id)))); linha(dl, "Registou-se aqui", ul); }
+      if (e.marcos && e.marcos.length) {
+        const ul = el("ul");
+        e.marcos.forEach(m => ul.append(el("li", {}, diaCurto(dn(m.dia)) + " · " + m.texto, m.contacto ? el("span", {}, " · ", ligacao(m.contacto)) : null)));
+        linha(dl, e.coluna === "queixas" ? "Em cada contacto" : "Passos", ul);
+      }
+      if (e.nota) linha(dl, "Nota", est.papel.textoLivre ? e.nota : el("span", { class: "cr-mudo" }, "o texto livre não se mostra a este papel"));
+      f.append(dl);
+      if (e.regra) f.append(el("div", { class: "cr-pop-regra" }, e.regra));
+      f.append(el("div", { class: "cr-pop-dica" }, est.fixo ? "Esc, ou um toque fora, fecha." : "Clique ou toque para fixar."));
+      return f;
+    }
+
+    function colocar(ancora) {
+      const rr = raiz.getBoundingClientRect(), ar = ancora.getBoundingClientRect();
+      const w = Math.min(310, rr.width - 8);
+      pop.style.width = w + "px";
+      let left = ar.right - rr.left + 8, top = ar.top - rr.top;
+      if (left + w > rr.width - 4) left = ar.left - rr.left - w - 8;
+      if (left < 4) { left = Math.max(4, Math.min(rr.width - w - 4, ar.left - rr.left)); top = ar.bottom - rr.top + 6; }
+      pop.style.left = left + "px"; pop.style.top = Math.max(0, top) + "px";
+    }
+
+    function focar(id) {
+      if (!pista) return;
+      const rel = new Set([id]);
+      (ligados.get(id) || []).forEach(x => rel.add(x));
+      (registadosEm.get(id) || []).forEach(x => rel.add(x));
+      const e = porId.get(id);
+      if (e && e.registadoEm) rel.add(e.registadoEm);
+      pista.classList.add("cr-foco");
+      pista.querySelectorAll(".cr-ent, .cr-banda").forEach(n => n.classList.toggle("cr-rel", rel.has(n.dataset.id)));
+      nos.forEach((n, k) => n.classList.toggle("cr-ativa", k === id));
+      // os fios: entre a entrada e o que está ligado a ela (o esquema do dono desenhava-os à mão)
+      while (fios.firstChild) fios.removeChild(fios.firstChild);
+      const a = nos.get(id);
+      if (!a || !pista.contains(a)) return;
+      const ca = { x: a.offsetLeft, y: a.offsetTop, w: a.offsetWidth, h: Math.min(a.offsetHeight, 22) };
+      rel.forEach(k => {
+        if (k === id) return;
+        const b = nos.get(k);
+        if (!b || !pista.contains(b)) return;
+        const cb = { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: Math.min(b.offsetHeight, 22) };
+        let x1, x2;
+        if (cb.x >= ca.x + ca.w) { x1 = ca.x + ca.w; x2 = cb.x; } else if (cb.x + cb.w <= ca.x) { x1 = ca.x; x2 = cb.x + cb.w; } else { x1 = ca.x + ca.w - 6; x2 = cb.x + cb.w - 6; }
+        const y1 = ca.y + ca.h / 2, y2 = cb.y + cb.h / 2, mx = (x1 + x2) / 2 + (x1 === x2 || Math.abs(x2 - x1) < 20 ? 28 : 0);
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", "M" + x1 + " " + y1 + " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2);
+        fios.append(p);
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", x2); c.setAttribute("cy", y2); c.setAttribute("r", 2.6);
+        fios.append(c);
+      });
+    }
+
+    function abrir(id, ancora) {
+      const e = porId.get(id);
+      if (!e) return;
+      est.aberto = id;
+      pop.textContent = "";
+      pop.append(conteudo(e));
+      pop.hidden = false;
+      colocar(ancora);
+      focar(id);
+    }
+    function abrirColuna(c, ancora) {
+      est.aberto = "col:" + c.id;
+      pop.textContent = "";
+      pop.append(el("div", { class: "cr-pop-tipo" }, el("span", {}, "Coluna")), el("div", { class: "cr-pop-tit" }, c.nome), el("p", { class: "cr-pop-txt" }, c.i),
+        el("div", { class: "cr-pop-dica" }, "Esc, ou um toque fora, fecha."));
+      pop.hidden = false;
+      colocar(ancora);
+    }
+    function fechar(forcar) {
+      if (forcar) est.fixo = null;
+      est.aberto = null;
+      pop.hidden = true;
+      if (pista) { pista.classList.remove("cr-foco"); pista.querySelectorAll(".cr-rel").forEach(n => n.classList.remove("cr-rel")); }
+      nos.forEach(n => n.classList.remove("cr-ativa"));
+      if (fios) while (fios.firstChild) fios.removeChild(fios.firstChild);
+    }
+
+    document.addEventListener("click", ev => { if (est.aberto && !pop.contains(ev.target)) fechar(true); });
+    document.addEventListener("keydown", ev => { if (ev.key === "Escape" && est.aberto) fechar(true); });
+    scroll.addEventListener("scroll", () => {
+      if (!est.aberto) return;
+      if (!est.fixo) { fechar(); return; }
+      const n = String(est.aberto).startsWith("col:") ? null : nos.get(est.aberto);
+      if (n) colocar(n); else fechar(true);
+    }, { passive: true });
+
+    sincronizar();
+    let larguraVista = 0;
+    const aoMudar = () => { const w = scroll.clientWidth; if (w && w !== larguraVista) { larguraVista = w; desenhar(); } };
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(aoMudar).observe(scroll);
+    else window.addEventListener("resize", aoMudar);
+    aoMudar();
+  }
+
+  document.querySelectorAll("[data-cronologia]").forEach(r => montar(r, CRONOLOGIA_EXEMPLO));
+})();
+</script>
 <script>
 (function () {
   var links = Array.prototype.slice.call(document.querySelectorAll('#tocbar a'));
