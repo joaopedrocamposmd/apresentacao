@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="UBNIC — proposta de integração institucional no Hospital Pedro Hispano, ULS Matosinhos: medição sistemática de resultados em cirurgia do joelho.">
-<title>UBNIC · Apresentação — Hospital Pedro Hispano</title>
+<meta name="description" content="UBNIC PROMs — sistema de informação clínica para registo estruturado, seguimento ao longo do tempo e medição dos resultados reportados pelos doentes. Organiza, não decide.">
+<title>UBNIC PROMs · Apresentação</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233b877b'/%3E%3Cpath d='M28 30 V50 C28 75 40 82 50 82 C60 82 72 75 72 50 V30' stroke='white' stroke-width='12' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='30' r='8' fill='white'/%3E%3Ccircle cx='50' cy='82' r='8' fill='white'/%3E%3Ccircle cx='72' cy='30' r='8' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -401,6 +401,106 @@
     transition: width .25s ease;
   }
   body.present #deckprogress { display: block; }
+
+  /* ---------- Percurso (faixa) ---------- */
+  .journey { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 18px 0 4px; padding: 0; list-style: none; }
+  .journey li { display: inline-flex; align-items: center; gap: 6px; }
+  .journey .stp {
+    padding: 7px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.88); border: 1px solid var(--rule);
+    font-size: 13px; font-weight: 600; color: var(--ink);
+  }
+  .journey .stp.alt { border-style: dashed; color: var(--ink-soft); font-weight: 500; }
+  .journey .arr { color: var(--ink-muted); font-family: var(--font-mono); font-size: 13px; }
+  .journey-note { font-size: 12.5px; color: var(--ink-muted); margin: 6px 0 0; }
+
+  /* ---------- O esquema completo ---------- */
+  .scheme { padding: 10px 20px 18px; margin: 22px 0 6px; }
+  .layer-row {
+    display: grid; grid-template-columns: 180px 1fr; gap: 16px;
+    padding: 16px 0; border-top: 1px dashed var(--rule);
+  }
+  .layer-row:first-child { border-top: none; }
+  .layer-lbl .n { display: block; font-weight: 700; font-size: 14.5px; color: var(--ink); }
+  .layer-lbl .s {
+    display: block; margin-top: 2px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary);
+  }
+  .layer-lbl .f { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; align-items: start; }
+  details.area {
+    background: rgba(255,255,255,0.90);
+    border: 1px solid var(--rule); border-radius: var(--radius-sm);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  details.area:hover { border-color: rgba(59,135,123,0.45); }
+  details.area[open] { border-color: var(--color-primary); box-shadow: var(--shadow-md); }
+  details.area > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: block; }
+  details.area > summary::-webkit-details-marker { display: none; }
+  details.area .nm { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 600; font-size: 14.5px; color: var(--ink); }
+  details.area .nm::after { content: "+"; font-family: var(--font-mono); font-weight: 600; color: var(--color-primary); flex: none; }
+  details.area[open] .nm::after { content: "\2212"; }
+  details.area .one { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 3px; line-height: 1.45; }
+  details.area ul { margin: 0; padding: 2px 16px 14px 32px; font-size: 13.5px; color: var(--ink-soft); border-top: 1px solid var(--rule-soft); padding-top: 10px; }
+  details.area li { margin-bottom: 5px; }
+  details.area li::marker { color: var(--color-primary); }
+  details.area.hub { background: rgba(59,135,123,0.08); border-color: rgba(59,135,123,0.55); }
+  details.area.ext { background: rgba(255,255,255,0.55); border-style: dashed; }
+  .layer-row.base .areas { grid-template-columns: 1fr; }
+  .flowtag {
+    text-align: center; margin: 2px 0;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted);
+  }
+  .scheme-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--ink-muted); margin: 12px 0 0; }
+  .scheme-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .scheme-legend i { display: inline-block; width: 16px; height: 11px; border-radius: 3px; border: 1px solid var(--rule); background: rgba(255,255,255,0.9); }
+  .scheme-legend i.hub { background: rgba(59,135,123,0.12); border-color: rgba(59,135,123,0.55); }
+  .scheme-legend i.ext { border-style: dashed; background: rgba(255,255,255,0.55); }
+  @media (max-width: 760px) {
+    .scheme { padding: 6px 14px 14px; }
+    .layer-row { grid-template-columns: 1fr; gap: 10px; }
+    .layer-lbl .f { display: none; }
+  }
+
+  /* ---------- Três formas ---------- */
+  .topo { padding: 20px; margin: 22px 0 6px; }
+  .topo-central { max-width: 460px; margin: 0 auto; }
+  .topo-links { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 10px 0; text-align: center; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); letter-spacing: .04em; }
+  .topo-links .ok { color: var(--color-primary-dark); }
+  .topo-links .no { color: var(--neg); }
+  .topo-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .topo-note { display: none; text-align: center; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); margin: 10px 0; }
+  @media (max-width: 760px) { .topo-row { grid-template-columns: 1fr; } .topo-links { display: none; } .topo-note { display: block; } }
+  section > [data-slide] + [data-slide] { margin-top: 36px; }
+
+  .forms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0 6px; }
+  @media (max-width: 900px) { .forms { grid-template-columns: 1fr; } }
+  .form-card { padding: 20px 20px 16px; display: flex; flex-direction: column; }
+  .form-card .tag { margin-bottom: 10px; }
+  .form-card h3 { font-size: 18px; margin-bottom: 6px; }
+  .form-card .for { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px; }
+  .form-card dl { margin: 0; font-size: 13.5px; }
+  .form-card dt {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-primary-dark);
+    margin-top: 12px;
+  }
+  .form-card dd { margin: 3px 0 0; color: var(--ink-soft); }
+  .form-card dd strong { color: var(--ink); }
+
+  /* ---------- É / não é ---------- */
+  .isnot { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0 6px; }
+  @media (max-width: 820px) { .isnot { grid-template-columns: 1fr; } }
+  .isnot .card h3 .pill { margin-left: 6px; vertical-align: 2px; }
+  .quote {
+    margin: 20px 0; padding: 16px 20px;
+    border-left: 3px solid var(--color-primary);
+    background: rgba(255,255,255,0.7); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 15.5px; color: var(--ink);
+  }
+  .quote .src { display: block; margin-top: 8px; font-size: 12.5px; color: var(--ink-muted); }
 </style>
 </head>
 <body>
@@ -431,15 +531,14 @@
         <text x="95" y="68" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="42" letter-spacing="-1" fill="#2c3e50">UBNIC</text>
       </svg>
     </a>
-    <p class="eyebrow">Proposta de integração institucional · Hospital Pedro Hispano — ULS Matosinhos</p>
-    <h1>Medir os resultados da cirurgia do joelho, <em>com uma ferramenta do hospital</em></h1>
-    <p class="lede">O UBNIC é um sistema de informação clínica para registo estruturado, seguimento longitudinal e medição de resultados reportados pelos utentes (PROMs), desenvolvido pela <strong>CPS Concept LDA</strong>. A Equipa de Joelho do Serviço de Ortopedia propõe a sua adoção institucional — para aplicar os seus protocolos, avaliar os seus procedimentos e produzir investigação clínica — começando por uma fase-piloto na própria equipa.</p>
-    <ul class="kpis" aria-label="Indicadores">
-      <li><span class="num">100%</span><span class="lbl">Utentes da consulta — abrangência proposta</span></li>
-      <li><span class="num">PROMs automáticos</span><span class="lbl">Pelos canais do hospital</span></li>
-      <li><span class="num">AES-256-GCM</span><span class="lbl">Encriptação campo a campo</span></li>
-      <li><span class="num">30 fases</span><span class="lbl">Percurso perioperatório da PTJ modelado</span></li>
-      <li><span class="num">12–24 meses</span><span class="lbl">Fase-piloto proposta</span></li>
+    <p class="eyebrow">UBNIC PROMs · Sistema de informação clínica</p>
+    <h1>Do primeiro contacto ao resultado que o doente reporta, <em>segundo os protocolos da equipa</em></h1>
+    <p class="lede">A <strong>UBNIC PROMs</strong> é um sistema de informação clínica para o registo estruturado, o seguimento ao longo do tempo e a medição dos resultados reportados pelos próprios doentes (os <em>PROMs</em> que lhe dão o nome). Organiza o percurso de cada doente pelos protocolos que a equipa aprovou e mostra a informação a quem dela precisa; <strong>não decide</strong>: as decisões clínicas são sempre dos profissionais.</p>
+    <ul class="kpis" aria-label="Em resumo">
+      <li><span class="num">Organiza, não decide</span><span class="lbl">Apresenta; a decisão é do profissional</span></li>
+      <li><span class="num">Protocolos da equipa</span><span class="lbl">Escritos uma vez, aplicados a cada doente</span></li>
+      <li><span class="num">Três formas de usar</span><span class="lbl">Sem doentes · alojada · na instituição</span></li>
+      <li><span class="num">Cifra campo a campo</span><span class="lbl">Chaves fora da base de dados</span></li>
     </ul>
   </div>
 </header>
@@ -447,158 +546,105 @@
 <nav class="toc" aria-label="Secções">
   <div class="wrap">
     <div class="bar" id="tocbar">
-      <a href="#valor">Porquê</a>
-      <a href="#modelo">Modelo e piloto</a>
-      <a href="#plataforma">Plataforma</a>
-      <a href="#tecnico">Arquitetura e dados</a>
-      <a href="#transparencia">Transparência e equipa</a>
+      <a href="#porque">Porquê medir</a>
+      <a href="#esquema">O esquema completo</a>
+      <a href="#formas">Três formas de usar</a>
+      <a href="#dados">Proteção de dados</a>
+      <a href="#fronteira">Fronteira clínica</a>
+      <a href="#contacto">Contacto</a>
     </div>
   </div>
 </nav>
 
-<!-- ============ VALOR ============ -->
-<section id="valor">
+<!-- ============ PORQUÊ MEDIR ============ -->
+<section id="porque">
+  <div data-slide>
   <div class="wrap">
-    <p class="sec-eyebrow">01 · Porquê</p>
-    <h2>O que ganham os utentes, os profissionais e a instituição</h2>
-    <p>Hoje, os resultados funcionais dos utentes operados ao joelho não são medidos de forma sistemática — nem no HPH, nem na maioria dos hospitais portugueses. O UBNIC fecha esse ciclo: regista de forma estruturada, segue o utente ao longo do tempo e devolve evidência — ao utente, à equipa e à instituição.</p>
+    <p class="sec-eyebrow">01 · Porquê medir</p>
+    <h2>Saber se a cirurgia ajudou, perguntando a quem foi operado</h2>
+    <p>Os resultados funcionais dos doentes operados raramente são medidos de forma sistemática. Sabe-se o que se fez; sabe-se pouco do que mudou na vida do doente. A UBNIC PROMs fecha esse ciclo: regista de forma estruturada, segue cada doente ao longo do tempo e devolve a informação ao doente, à equipa e à instituição.</p>
 
     <div class="cards3">
       <div class="glass card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C12 21 4 14.5 4 9.5C4 6.5 6.5 4.5 9 4.5C10.5 4.5 11.5 5.2 12 6C12.5 5.2 13.5 4.5 15 4.5C17.5 4.5 20 6.5 20 9.5C20 14.5 12 21 12 21Z"/></svg></div>
-        <h3>Para os utentes</h3>
+        <h3>Para os doentes</h3>
         <ul>
-          <li>PROMs sistemáticos (ex.: Oxford Knee Score) antes e depois da cirurgia — o resultado é medido, não presumido</li>
-          <li>Questionário recebido por SMS/email do hospital, ligado à consulta agendada — sem esforço adicional</li>
-          <li>A evolução dos resultados fica visível ao médico entre consultas — informação objetiva para o seguimento</li>
-          <li>Todos os utentes da consulta beneficiam — sem viés de seleção</li>
+          <li>Questionários validados (por exemplo, Oxford Knee Score, KOOS, EQ-5D) antes e depois da cirurgia: o resultado é medido, não presumido</li>
+          <li>Respondem no telemóvel, por uma ligação, sem palavra-passe</li>
+          <li>Recebem a mesma informação e os mesmos passos, seja quem for o cirurgião</li>
         </ul>
       </div>
       <div class="glass card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20C5 16.7 8.1 14.5 12 14.5C15.9 14.5 19 16.7 19 20"/></svg></div>
         <h3>Para os profissionais</h3>
         <ul>
-          <li>Registo estruturado e rápido na consulta — menos texto livre repetido, mais dados comparáveis</li>
-          <li>Relatórios gerados automaticamente a partir do registo, colados no SClínico</li>
-          <li>Evidência objetiva do trabalho da equipa: volume, técnicas, resultados</li>
-          <li>Melhoria contínua da prática assente em dados próprios</li>
+          <li>Registo estruturado na consulta, com o texto pronto a colar no registo clínico oficial</li>
+          <li>Os documentos para o bloco, para o doente e para o fisioterapeuta saem do protocolo, sem os escrever de novo</li>
+          <li>A evolução de cada doente à vista, entre consultas</li>
         </ul>
       </div>
       <div class="glass card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21H21"/><path d="M5 21V8L12 3L19 8V21"/><path d="M9 21V15H15V21"/><path d="M12 8V11"/></svg></div>
         <h3>Para a instituição</h3>
         <ul>
-          <li>Resultados mensuráveis da cirurgia do joelho no HPH — benchmarking interno e externo</li>
-          <li>Base para investigação clínica e publicações com afiliação ULS Matosinhos</li>
-          <li>Medição de resultados por rotina — alinhamento com o padrão internacional emergente (value-based healthcare)</li>
-          <li>Modelo replicável a outras equipas e serviços</li>
+          <li>Resultados comparáveis, com instrumentos internacionais</li>
+          <li>Indicadores de acesso, espera e atividade a partir do próprio registo</li>
+          <li>O material e o bloco com números reais: o que se pede, o que se usa, o que se gasta</li>
         </ul>
       </div>
     </div>
-
-    <details class="layer">
-      <summary>Detalhe — o que é (e não é) o UBNIC</summary>
-      <div class="layer-body">
-        <ul>
-          <li><strong>É</strong> um sistema de informação clínica (CIS) para gestão longitudinal, registo estruturado e análise de PROMs em utentes de cirurgia do joelho.</li>
-          <li><strong>Não é</strong> um dispositivo médico (SaMD): não faz diagnóstico, não recomenda tratamento, não calcula risco clínico. A decisão clínica permanece exclusivamente no médico.</li>
-          <li><strong>Não substitui</strong> o SClínico: o registo clínico institucional mantém-se como fonte primária; cada registo relevante no UBNIC gera um relatório em texto colado no SClínico.</li>
-          <li><strong>Volume previsto:</strong> ~50–200 utentes no 1.º ano da Equipa de Joelho; ~1 000 utentes num horizonte de 3 anos.</li>
-        </ul>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ============ PORQUÊ AGORA ============ -->
-<section id="agora">
-  <div data-slide>
-  <div class="wrap">
-    <p class="sec-eyebrow">01 · Porquê agora</p>
-    <h2>Porque começar agora, e não mais tarde</h2>
-    <p>A medição sistemática de resultados é a direção explícita da regulação europeia de dados de saúde, dos indicadores internacionais e da evolução dos modelos de financiamento. Sete razões diretas:</p>
 
     <div class="mini-grid">
       <div class="mini">
-        <h3>1 · O custo de esperar não se recupera</h3>
-        <p>Um utente operado hoje sem PROM pré-operatório nunca mais terá esse valor de partida — dados retrospetivos não reconstroem o que não foi recolhido. Cada ano de espera é uma coorte anual completa de utentes perdida para a avaliação de resultados e para a ciência.</p>
+        <h3>O valor de partida não se recupera</h3>
+        <p>Um doente operado hoje sem questionário antes da cirurgia nunca mais terá esse valor de partida. Os dados retrospetivos não reconstroem o que não foi recolhido.</p>
       </div>
       <div class="mini">
-        <h3>2 · Financiamento caminha para resultados</h3>
-        <p>A contratualização em saúde evolui para modelos que pagam resultados, não apenas atividade (<em>value-based healthcare</em>). Uma instituição que mede resultados por rotina chega a essa negociação com dados próprios — não com estimativas.</p>
+        <h3>O financiamento caminha para os resultados</h3>
+        <p>A contratualização evolui para modelos que pagam resultados e não só atividade (<em>value-based healthcare</em>). Quem mede por rotina chega a essa conversa com dados próprios.</p>
       </div>
       <div class="mini">
-        <h3>3 · Registo Português de Artroplastias como subproduto</h3>
-        <p>A participação no RPA (SPOT) exige hoje submissão dedicada por cirurgia. Com implantes e materiais registados de forma estruturada em cada intervenção, o contributo para o registo nacional passa a ser um subproduto do registo clínico — sem duplicação de registo.</p>
+        <h3>Investigação com coortes completas</h3>
+        <p>Questionários nos mesmos momentos do percurso, em todos os doentes, e registos por protocolo dão coortes prospetivas sem buracos, em vez de séries retrospetivas incompletas. Cada estudo segue o circuito normal da comissão de ética.</p>
       </div>
       <div class="mini">
-        <h3>4 · Recrutamento e formação de internos</h3>
-        <p>Um serviço que mede resultados, publica e oferece coortes completas para teses e trabalhos finais torna-se mais atrativo na escolha de idoneidade formativa — e dá aos internos atuais um terreno real de investigação clínica.</p>
-      </div>
-      <div class="mini">
-        <h3>5 · Visibilidade financeira do bloco</h3>
-        <p>Materiais e implantes rastreados por cirurgia tornam visível o custo real de cada procedimento — informação hoje dispersa entre concursos, consumos de bloco e registos manuais — e sustentam decisões de compras e a negociação com fornecedores.</p>
-      </div>
-      <div class="mini">
-        <h3>6 · A alternativa é o <em>shadow IT</em></h3>
-        <p>Sem ferramenta institucional, a necessidade de medir não desaparece — migra para folhas de Excel e formulários pessoais, fora do controlo da DTI e sem garantias de conformidade com o RGPD. O UBNIC oferece o canal institucional: auditado, encriptado e sob controlo do hospital.</p>
-      </div>
-      <div class="mini">
-        <h3>7 · Ambulatorização com segurança documentada</h3>
-        <p>A cirurgia protésica em ambulatório é uma tendência consolidada internacionalmente. Critérios de elegibilidade registados de forma sistemática e PROMs seriados documentam, utente a utente, a segurança do programa de ambulatório.</p>
+        <h3>A alternativa é a folha de cálculo</h3>
+        <p>Sem uma ferramenta própria, a necessidade de medir não desaparece: migra para folhas de Excel e formulários pessoais, sem cifra, sem auditoria e fora do controlo da instituição.</p>
       </div>
     </div>
-
   </div>
   </div>
 
   <div data-slide>
   <div class="wrap">
-    <p class="sec-eyebrow">01 · Porquê agora — em detalhe</p>
-    <h2>Ciência e regulação</h2>
-    <p>A investigação que passa a ser possível e o enquadramento regulatório europeu:</p>
-
+    <p class="sec-eyebrow">01 · Porquê medir — o enquadramento</p>
+    <h2>Para onde vai a regulação europeia</h2>
+    <p>Em Portugal, recolher resultados reportados pelos doentes não é, à data, uma obrigação legal. Mas o quadro europeu pede dados de saúde <strong>estruturados, interoperáveis e disponibilizáveis</strong>, e noutros sistemas a recolha já é obrigatória para a cirurgia do joelho e da anca.</p>
     <div class="grid2">
       <div class="glass card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H15V7.5L19.5 17C20.2 18.5 19.2 21 17.3 21H6.7C4.8 21 3.8 18.5 4.5 17L9 7.5V3Z"/><path d="M7.5 13H16.5"/></svg></div>
-        <h3>Produção científica</h3>
-        <p>A recolha estruturada e completa — PROMs seriados em todos os utentes, registos por protocolo, implantes e materiais rastreados — cria <strong>coortes prospetivas sem dados em falta</strong> — ao contrário das séries retrospetivas habituais, limitadas por registos incompletos e sem valores de partida.</p>
-        <ul>
-          <li>Publicações com afiliação ULS Matosinhos, assentes em dados de qualidade verificável</li>
-          <li>Teses e trabalhos finais de internos assentes em coortes completas</li>
-          <li>Instrumentos alinhados com referências internacionais (conjunto padrão ICHOM para artrose da anca e do joelho: Oxford Knee Score, KOOS, EQ-5D) — comparabilidade com registos e literatura</li>
-          <li>Base para colaborações multicêntricas com serviços que meçam com os mesmos instrumentos</li>
-        </ul>
-        <p style="margin-top:10px;">O registo estruturado garante que, quando a pergunta científica surgir, <strong>os dados existem, completos e desde o início</strong>.</p>
+        <h3>Espaço Europeu de Dados de Saúde (EHDS)</h3>
+        <p>O <strong>Regulamento (UE) 2025/327</strong>, em vigor desde março de 2025, obriga, de forma faseada até 2029–2031, a que os dados de saúde sejam estruturados e interoperáveis, incluindo para uso secundário (investigação e políticas de saúde) os dados de registos médicos e de questionários de saúde. Quem começa agora tem os dados, desde já, no formato que vai ser pedido.</p>
       </div>
       <div class="glass card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H18.5C19.3 4 20 4.7 20 5.5V18.5C20 19.3 19.3 20 18.5 20H5.5C4.7 20 4 19.3 4 18.5V5.5Z"/><path d="M8 9H16"/><path d="M8 12.5H16"/><path d="M8 16H12.5"/></svg></div>
-        <h3>Enquadramento regulatório europeu</h3>
-        <p>Não existe, à data, legislação europeia que obrigue ao registo de PROMs. O quadro relevante é o <strong>Regulamento (UE) 2025/327</strong> — o Espaço Europeu de Dados de Saúde (EHDS), em vigor desde março de 2025 — obriga, de forma faseada até 2029–2031, a que os dados de saúde sejam <strong>estruturados, interoperáveis e disponibilizáveis</strong>, incluindo para uso secundário (investigação e políticas de saúde) os dados de registos médicos e de questionários de saúde que as instituições detenham.</p>
+        <h3>O que já se faz lá fora</h3>
         <ul>
-          <li>Noutros sistemas europeus a recolha já é obrigatória para esta cirurgia: em Inglaterra, os PROMs em artroplastia da anca e do joelho são <strong>obrigatórios desde 2009</strong> (NHS England), com os mesmos instrumentos que a UBNIC usa — <strong>Oxford Knee Score e EQ-5D</strong>; e desde 2024 o registo de resultados de dispositivos implantáveis de alto risco, próteses incluídas, é obrigatório em todo o SNS inglês</li>
-          <li>A OCDE já compara sistemas de saúde por resultados reportados pelos utentes: no primeiro relatório PaRIS (2025, lançado em Lisboa), Portugal ficou <strong>abaixo da média em mais de metade dos indicadores</strong></li>
-          <li>Portugal prepara a infraestrutura nacional de uso secundário do EHDS (HealthData@PT, SPMS)</li>
+          <li>Em Inglaterra, os PROMs na artroplastia da anca e do joelho são <strong>obrigatórios desde 2009</strong>, com o Oxford Knee Score e o EQ-5D</li>
+          <li>O conjunto padrão do <strong>ICHOM</strong> para a artrose da anca e do joelho usa os mesmos instrumentos (Oxford Knee Score, KOOS, EQ-5D)</li>
+          <li>A OCDE compara sistemas de saúde por resultados reportados pelos doentes (inquérito PaRIS, 2025, com Portugal entre os participantes)</li>
         </ul>
-        <p style="margin-top:10px;">Em Portugal, recolher PROMs de forma estruturada não é, à data, uma obrigação legal — mas já o é noutros sistemas europeus para esta cirurgia, e o quadro europeu converge na mesma direção. Ao começar agora, a ULSM antecipa-a: os dados ficam <strong>desde já no formato que passará a ser exigido</strong> entre 2029 e 2031.</p>
       </div>
     </div>
-
     <details class="layer">
-      <summary>Fontes — regulamento, artigos e datas de aplicação</summary>
+      <summary>Fontes — regulamento, programas e datas</summary>
       <div class="layer-body">
         <ul>
-          <li><strong>Regulamento (UE) 2025/327</strong> do Parlamento Europeu e do Conselho, de 11-02-2025, relativo ao Espaço Europeu de Dados de Saúde (EHDS) — JO L, 05-03-2025; entrada em vigor a 26-03-2025; aplicação geral a partir de <strong>26-03-2027</strong> (Art. 105.º).</li>
-          <li><strong>Art. 14.º/1 e Anexo I</strong> — categorias prioritárias de dados para uso primário: resumos de saúde do utente, prescrições e dispensas eletrónicas (obrigações aplicáveis a partir de <strong>26-03-2029</strong>); estudos de imagiologia e relatórios, resultados de exames e análises, notas de alta (a partir de <strong>26-03-2031</strong>).</li>
-          <li><strong>Capítulo III</strong> — requisitos de interoperabilidade e certificação dos sistemas de registo de saúde eletrónico; formato europeu de intercâmbio de registos (Art. 15.º); aplicável aos sistemas em serviço a partir de <strong>26-03-2031</strong>.</li>
-          <li><strong>Capítulo IV (uso secundário)</strong> — aplicável a partir de <strong>26-03-2029</strong>. O Art. 51.º/1 obriga os detentores de dados de saúde (incluindo prestadores de cuidados) a disponibilizar categorias mínimas de dados, entre as quais: dados dos registos de saúde eletrónicos (al. a)), dados de registos médicos (al. l)) e dados de coortes de investigação, questionários e inquéritos de saúde após a primeira publicação de resultados (al. p), aplicável a partir de <strong>26-03-2031</strong>).</li>
-          <li><strong>Verificação textual:</strong> as expressões «patient-reported outcomes», «outcome measures» e «PROM» não constam do texto do Regulamento — o EHDS não impõe a recolha de PROMs; impõe que o que se recolhe seja estruturado, interoperável e disponibilizável.</li>
-          <li><strong>OCDE — PaRIS</strong> (<em>Patient-Reported Indicator Surveys</em>): relatório «Does Healthcare Deliver?», fevereiro de 2025 — primeiro inquérito internacional de resultados e experiências reportados pelos utentes; 19 países participantes, incluindo Portugal; lançamento em Lisboa a 20-02-2025.</li>
-          <li><strong>ICHOM</strong> — <em>Standard Set</em> para artrose da anca e do joelho: conjunto internacional de medidas de resultado (Oxford Knee Score, KOOS/KOOS-PS, EQ-5D), usado por registos e programas de <em>value-based healthcare</em>.</li>
-          <li><strong>NHS England — National PROMs Programme:</strong> recolha pré e pós-operatória obrigatória para artroplastia da anca e do joelho desde <strong>abril de 2009</strong> (decisão do Department of Health, 2007); instrumentos Oxford Knee Score e EQ-5D; integrada no NHS Outcomes Framework desde 2011; publicação de dados mantida até ao presente.</li>
-          <li><strong>NHS England — Outcomes and Registries Programme / Medical Device Outcomes Registry (MDOR):</strong> registo nacional obrigatório de dispositivos implantáveis de alto risco (Classe IIb/III, incluindo próteses da anca e do joelho), ao abrigo das <em>Outcomes and Registries Directions 2024</em> (Secretário de Estado da Saúde, março de 2024); submissão com leitura de código de barras obrigatória em todos os <em>trusts</em> desde março de 2024.</li>
-          <li><strong>HealthData@PT</strong> (SPMS) — preparação da infraestrutura nacional para o uso secundário de dados de saúde no quadro do EHDS.</li>
-          <li><strong>Registo Português de Artroplastias (RPA)</strong> — registo nacional da Sociedade Portuguesa de Ortopedia e Traumatologia (SPOT).</li>
+          <li><strong>Regulamento (UE) 2025/327</strong>, de 11-02-2025, relativo ao Espaço Europeu de Dados de Saúde — JO L, 05-03-2025; entrada em vigor a 26-03-2025; aplicação geral a partir de 26-03-2027 (Art. 105.º).</li>
+          <li><strong>Capítulo IV (uso secundário)</strong>, aplicável a partir de 26-03-2029: o Art. 51.º/1 obriga os detentores de dados de saúde a disponibilizar categorias mínimas, entre as quais os dados de registos médicos e, a partir de 26-03-2031, os dados de questionários e inquéritos de saúde.</li>
+          <li><strong>Verificação textual:</strong> as expressões «patient-reported outcomes» e «PROM» não constam do Regulamento. O EHDS não impõe a recolha de PROMs; impõe que o que se recolhe seja estruturado, interoperável e disponibilizável.</li>
+          <li><strong>NHS England — National PROMs Programme:</strong> recolha antes e depois da artroplastia da anca e do joelho, obrigatória desde abril de 2009; instrumentos Oxford Knee Score e EQ-5D.</li>
+          <li><strong>ICHOM</strong> — <em>Standard Set</em> para a artrose da anca e do joelho.</li>
+          <li><strong>OCDE — PaRIS</strong> (<em>Patient-Reported Indicator Surveys</em>), relatório «Does Healthcare Deliver?», fevereiro de 2025, 19 países participantes, incluindo Portugal.</li>
+          <li><strong>HealthData@PT</strong> (SPMS) — a infraestrutura nacional para o uso secundário de dados de saúde no quadro do EHDS.</li>
         </ul>
       </div>
     </details>
@@ -606,382 +652,485 @@
   </div>
 </section>
 
-<!-- ============ MODELO ============ -->
-<section id="modelo">
+<!-- ============ O ESQUEMA COMPLETO ============ -->
+<section id="esquema">
+  <div data-slide>
   <div class="wrap">
-    <p class="sec-eyebrow">02 · Modelo de integração</p>
-    <h2>Uma ferramenta do hospital, com os dados sob controlo do hospital</h2>
-    <p>O UBNIC funciona no mesmo enquadramento dos restantes sistemas de informação do hospital: a <strong>ULS Matosinhos é a responsável pelo tratamento</strong> dos dados, define as políticas e o alojamento; a CPS Concept LDA fornece e mantém o software, como subcontratante.</p>
+    <p class="sec-eyebrow">02 · O esquema completo</p>
+    <h2>Tudo o que a UBNIC PROMs faz, e como as peças se ligam</h2>
+    <p>O serviço escreve uma vez o que é seu: os termos clínicos, os protocolos, o material, a equipa. Cada doente percorre esses protocolos num <strong>caso</strong>, e a sua história fica na <strong>linha do tempo da articulação</strong>. Daí sai o que o bloco, o doente e a equipa precisam. À volta ficam os sistemas que a aplicação respeita e não substitui. <strong>Toque numa peça para ver o que lá se faz.</strong></p>
 
-    <div class="tbl-wrap"><table>
-      <thead><tr><th>Trave-mestra</th><th>Como funciona</th></tr></thead>
-      <tbody>
-        <tr><td>Responsável pelo tratamento</td><td><strong>ULS Matosinhos</strong> — define políticas, alojamento e acessos</td></tr>
-        <tr><td>Papel da CPS Concept</td><td>Fornecedor de software e subcontratante, com contrato e DPA (Art. 28.º RGPD)</td></tr>
-        <tr><td>Base legal</td><td>Prestação de cuidados de saúde (Art. 9.º/2, al. h) RGPD) — a mesma base do SClínico</td></tr>
-        <tr><td>Consentimento por utente</td><td>Não necessário na integração plena* — sem papel nem atrito</td></tr>
-        <tr><td>Comunicações com o utente</td><td>Canais institucionais do hospital (SMS/email), ligadas à consulta agendada</td></tr>
-        <tr><td>Registo clínico primário</td><td>SClínico, sempre — cada registo relevante no UBNIC gera cópia em texto para o SClínico</td></tr>
-        <tr><td>Alojamento</td><td>Definido pelo hospital, em avaliação com a DTI — datacenter da ULSM ou serviço gerido</td></tr>
-        <tr><td>Abrangência</td><td>Todos os utentes da consulta — dados de outcomes sem viés de seleção</td></tr>
-        <tr><td>Investigação e publicações</td><td>Estudos pontuais sobre os dados, cada um com parecer da Comissão de Ética — circuito normal</td></tr>
-        <tr><td>Crescimento</td><td>Preparada para alargar a outras especialidades cirúrgicas e a outros hospitais</td></tr>
-      </tbody>
-    </table></div>
-    <p style="font-size:12.5px;color:var(--ink-muted);">* Na fase-piloto aplica-se o regime de consentimento descrito na secção 02 — Fase-piloto.</p>
+    <ul class="journey" aria-label="O percurso do doente">
+      <li><span class="stp">Referenciação</span><span class="arr">→</span></li>
+      <li><span class="stp">Consulta</span><span class="arr">→</span></li>
+      <li><span class="stp">Decisão e inscrição</span><span class="arr">→</span></li>
+      <li><span class="stp">Agendamento e bloco</span><span class="arr">→</span></li>
+      <li><span class="stp">Cirurgia</span><span class="arr">→</span></li>
+      <li><span class="stp">Internamento e alta</span><span class="arr">→</span></li>
+      <li><span class="stp">Seguimento</span></li>
+      <li><span class="stp alt">ou: entrada pela urgência</span></li>
+    </ul>
+    <p class="journey-note">O percurso que todas as peças servem, para a cirurgia programada e para o trauma.</p>
 
-    <div class="glass arch" aria-label="Modelo de responsabilidades">
-      <div class="arch-row">
-        <div class="arch-node hot"><div class="t">ULS Matosinhos</div><div class="d">responsável pelo tratamento · define alojamento e políticas</div></div>
-        <div class="arch-arrow">← contrato + DPA →</div>
-        <div class="arch-node"><div class="t">CPS Concept LDA</div><div class="d">fornecedor de software · manutenção e evolução · subcontratante Art. 28.º</div></div>
-        <div class="arch-arrow">→</div>
-        <div class="arch-node"><div class="t">Equipa de Joelho</div><div class="d">utilizadores clínicos · registo e seguimento</div></div>
+    <div class="glass scheme" role="group" aria-label="Esquema das áreas da aplicação">
+
+      <div class="layer-row">
+        <div class="layer-lbl"><span class="n">O que o serviço define</span><span class="s">escreve-se uma vez</span><span class="f">Aprovado pela equipa, com versões e responsáveis. Aplica-se a todos os doentes.</span></div>
+        <div class="areas">
+          <details class="area">
+            <summary><span class="nm">Catálogo clínico</span><span class="one">Os termos de que tudo depende: diagnósticos, procedimentos e achados, com códigos.</span></summary>
+            <ul>
+              <li>Uma base comum de termos clínicos, igual em todas as instituições, a que cada uma acrescenta os seus</li>
+              <li>Diagnósticos e procedimentos com o código ICD-10 de cada lado</li>
+              <li>Diagnósticos finos (por exemplo, «Weber B» em vez de «fratura do tornozelo»), ligados à forma concreta de operar</li>
+              <li>Ligação dos procedimentos às tabelas de atos da Ordem dos Médicos</li>
+              <li>Navega-se por família clínica; o código fica fora do caminho</li>
+              <li>Os catálogos que os protocolos citam: medidas, questionários, passos da técnica, exercícios de reabilitação</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Protocolos</span><span class="one">O percurso de cada procedimento, escrito e aprovado pela equipa. A aplicação torna-o operacional.</span></summary>
+            <ul>
+              <li>Três camadas: um comum a todos, uma família (por exemplo, os ligamentos) e o protocolo do procedimento, que herda e diz só o que é seu</li>
+              <li>Fases do percurso: consulta, decisão, internamento, cirurgia, alta, penso, reabilitação</li>
+              <li>Variantes: a forma concreta de operar, com duração prevista, posicionamento na sala e o material necessário, sem marca</li>
+              <li>O posicionamento a partir de um desenho da sala, com o tampo de cada sala</li>
+              <li>Consentimento e informação ao doente, com os benefícios de cada variante</li>
+              <li>Restrições depois da cirurgia (carga, canadianas, amplitude) por etapas no tempo, como o fisioterapeuta e o doente as leem</li>
+              <li>Cada frase marcada para quem é: a equipa, o doente, ou uma versão simples</li>
+              <li>Versões, aprovação e responsáveis nomeados; nada muda sem aprovação</li>
+              <li>O que muda de hospital para hospital (internamento, quem telefona, onde se faz o penso) e de bloco para bloco (material, sala) fica numa folha à parte, sem tocar no protocolo</li>
+              <li>Uma instituição pode importar o protocolo de outra, adaptá-lo e aprová-lo; a cópia guarda de onde veio, e as propostas de alteração correm nos dois sentidos</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Materiais</span><span class="one">O inventário de cada bloco, os conjuntos de cada variante, os fornecedores e os concursos.</span></summary>
+            <ul>
+              <li>O protocolo diz a necessidade, sem marca; cada variante tem conjuntos de 1.ª e 2.ª escolha</li>
+              <li>O inventário de cada bloco operatório: instrumental, caixas e o que levam, implantes, esterilização, tampos e acessórios</li>
+              <li>Um bloco partilhado por várias instituições tem um só inventário</li>
+              <li>Uma <strong>lista comum</strong> diz o que cada material é (fabricante, sistema, componentes, referências e tamanhos), mantida por um curador, com todas as versões guardadas</li>
+              <li>Concursos: carregar as peças, fazer as contas, registar a adjudicação de cada instituição e os empréstimos</li>
+              <li>Cada delegado comercial vê só o material da sua empresa</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Equipa, instituições e papéis</span><span class="one">Quem faz o quê, em que hospital e em que bloco.</span></summary>
+            <ul>
+              <li>Uma equipa pode trabalhar em vários hospitais; cada hospital tem os seus blocos e as suas salas</li>
+              <li>Papéis e profissões: cada profissional regista os passos do protocolo que lhe cabem</li>
+              <li>Cada papel abre por omissão a vista de que precisa: o cirurgião vê tudo, o fisioterapeuta a reabilitação, a administrativa os contactos, a lista e os procedimentos</li>
+              <li>Fisioterapeutas de uma instituição de reabilitação de fora, com acesso só aos casos que lhes são enviados</li>
+              <li>Responsáveis pelos protocolos, nomeados</li>
+              <li>Contas nominais, por convite e com aprovação; quem administra a plataforma não vê dados de doentes</li>
+            </ul>
+          </details>
+        </div>
       </div>
-      <p class="arch-note">Os dados são do hospital e dos seus utentes. A CPS Concept fornece e mantém o software, sem autonomia sobre os dados.</p>
+
+      <p class="flowtag">↓ aplica-se a cada doente ↓</p>
+
+      <div class="layer-row">
+        <div class="layer-lbl"><span class="n">O doente</span><span class="s">um caso por lesão</span><span class="f">A história de cada articulação, contada pelo que a equipa registou.</span></div>
+        <div class="areas">
+          <details class="area">
+            <summary><span class="nm">Doentes</span><span class="one">A ficha do doente, cifrada, e a entrada do doente por ligação.</span></summary>
+            <ul>
+              <li>Identificação, biometria, comorbilidades, alergias e tutores, tudo cifrado</li>
+              <li>Partilha entre instituições, nunca automática</li>
+              <li>O doente entra por uma ligação de uso único, sem palavra-passe, e vê só o que é seu</li>
+              <li>Os direitos do doente: exportar os seus dados, pedir que sejam esquecidos, prazos de conservação</li>
+            </ul>
+          </details>
+          <details class="area hub">
+            <summary><span class="nm">O caso e a linha do tempo da articulação</span><span class="one">O fio que liga tudo num doente, da lesão à alta, e a história de cada joelho.</span></summary>
+            <ul>
+              <li>Um caso por lesão, até à alta; uma articulação (o joelho direito, por exemplo) pode ter vários casos ao longo da vida</li>
+              <li>Os acontecimentos que deram origem (a torção, o mecanismo) e as queixas, como períodos atualizados em cada contacto</li>
+              <li>Os contactos, cada um com o seu assunto: «1.ª consulta», «retorno», «2 semanas depois da reconstrução»</li>
+              <li>Os exames em três momentos: pedido, feito e visto</li>
+              <li>Os diagnósticos, registados pelo médico e presos ao acontecimento; o médico pode ligá-los aos exames e achados em que se baseou</li>
+              <li>O protocolo, ativado pelo médico e preso a um ato com o seu dia zero, dá o calendário das consultas, dos questionários e dos exercícios</li>
+              <li>Restrições, plano de exercícios e desporto: o nível de antes, o desporto restrito e o regresso</li>
+              <li>A origem do doente e o parceiro que o referenciou; quem fecha cada referenciação (anestesia, medicina física, enfermagem)</li>
+              <li>O percurso arruma-se pelo que a equipa escolheu ou fez, nunca pelo estado do doente</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Consulta</span><span class="one">O ecrã da consulta, na ordem do raciocínio clínico.</span></summary>
+            <ul>
+              <li>História, antecedentes, exame físico, diagnóstico e decisão, numa só página</li>
+              <li>O exame físico está todo disponível; o assunto do contacto só traz à frente os pontos que lhe são próprios</li>
+              <li>A decisão é registada pelo médico; a aplicação não a propõe</li>
+              <li>Depois da cirurgia, o registo das complicações e das queixas, com «tudo negativo» como ato explícito do profissional</li>
+              <li>O texto da consulta, pronto a colar no registo clínico oficial</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Urgência e trauma</span><span class="one">O segundo percurso: quem entra pela urgência, opera já ou vai para a lista.</span></summary>
+            <ul>
+              <li>Regista a observação, os exames e, nas fraturas expostas, a hora da primeira dose de antibiótico</li>
+              <li>O ramo escolhido pela equipa: operar já, com o material residente, ou entrar na lista de trauma do serviço</li>
+              <li>A unidade da área é informada do trabalho, sem dados do doente</li>
+              <li>A reunião de serviço regista o que decide, sem bloquear nada</li>
+              <li>O ato seguinte fica à espera com a sua janela; o material a retirar e as complicações ficam no mesmo caso</li>
+              <li>A fixação definitiva entra na lista de inscritos como trauma diferido</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <p class="flowtag">↓ produz ↓</p>
+
+      <div class="layer-row">
+        <div class="layer-lbl"><span class="n">O que sai</span><span class="s">para o bloco, o doente e a equipa</span><span class="f">Documentos, listas e números, sempre a partir do que foi registado.</span></div>
+        <div class="areas">
+          <details class="area">
+            <summary><span class="nm">Lista de inscritos e agendamento</span><span class="one">O trabalho diário de quem segue os doentes em espera.</span></summary>
+            <ul>
+              <li>Uma linha por cirurgia em espera, com a espera corrida</li>
+              <li>Cada pendência tem um papel responsável, e cada papel vê as suas</li>
+              <li>A inscrição oficial aparece como tarefa ao médico e à administrativa, até um a fazer</li>
+              <li>Um agendamento por cirurgia; desmarca-se com um motivo de uma lista única</li>
+              <li>O pedido de material de cada cirurgia, com prazo e estado</li>
+              <li>A convocatória e a preparação fazem-se pela administrativa, com os textos e os guiões que a aplicação lhe dá</li>
+              <li>A extração da lista oficial da instituição importa-se e confere-se com os casos, sem escrever no sistema da instituição</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Plano do bloco</span><span class="one">Escolher os casos de uma sessão e tirar o material, a sala e os documentos para o bloco.</span></summary>
+            <ul>
+              <li>Escolhem-se os casos da sessão a partir da lista de inscritos</li>
+              <li>O plano junta os procedimentos de cada caso (um caso pode ter vários) e tira o material, as mesas, o tampo e a frase do posicionamento</li>
+              <li>A duração de cada caso vem de um só cálculo, partilhado</li>
+              <li>Os conflitos de logística ficam à vista: tempo acima do turno, um conjunto a mais, o mesmo equipamento em duas salas</li>
+              <li>O documento da sessão para o bloco, com a lista de tudo o que é preciso</li>
+              <li>As sessões e as salas vêm da app Equipas, ou de um mapa de salas próprio</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Técnica e relato cirúrgico</span><span class="one">Os passos feitos em cada cirurgia e o texto do relato operatório.</span></summary>
+            <ul>
+              <li>A técnica escreve-se em blocos de passos, de uma biblioteca partilhada: um passo é o mesmo onde quer que apareça</li>
+              <li>Cada cirurgia regista os seus passos e registos (implante e tamanho, número de parafusos)</li>
+              <li>O implante que ficou no doente regista-se com a referência da lista comum, tal como estava no dia da cirurgia</li>
+              <li>O material gasto em cada cirurgia</li>
+              <li>O texto do relato, pronto a colar no registo clínico oficial</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Documentos ao doente</span><span class="one">Folheto, consentimento, guias e carta de alta, gerados do protocolo.</span></summary>
+            <ul>
+              <li>São vistas do protocolo, não documentos à parte: mudar o protocolo muda o que se imprime</li>
+              <li>Folheto, consentimento, guia do fisioterapeuta, carta de alta, nota ao médico de família, página com código QR</li>
+              <li>A informação entregue a cada doente fica guardada tal como foi entregue</li>
+              <li>Quem referenciou o doente recebe uma nota de retorno</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Questionários (PROMs)</span><span class="one">Os resultados reportados pelo doente, nos mesmos momentos do percurso.</span></summary>
+            <ul>
+              <li>Instrumentos validados (por exemplo, Oxford Knee Score, KOOS, EQ-5D), marcados nos momentos do protocolo: só assim os resultados se comparam</li>
+              <li>O questionário geral é da pessoa e serve todas as articulações; os específicos são do protocolo</li>
+              <li>O doente responde por ligação; as mensagens levam só o convite, o lembrete e a ligação, nunca conteúdo clínico</li>
+              <li>A equipa vê a evolução num gráfico</li>
+            </ul>
+          </details>
+          <details class="area">
+            <summary><span class="nm">Indicadores e investigação</span><span class="one">Origem e conversão dos doentes, acesso, tempos de espera, atividade.</span></summary>
+            <ul>
+              <li>Contam o que a equipa fez: de onde vêm os doentes, quantos chegam à cirurgia, a espera de cada inscrição</li>
+              <li>Indicadores de acesso e de contratualização, em painéis</li>
+              <li>As análises leem a linha do tempo da articulação (lesões, queixas, questionários, exames, tratamentos, procedimentos), com filtro por estrutura</li>
+              <li>Passos cirúrgicos e diagnósticos finos cruzados com os PROMs permitem à equipa fazer perguntas de investigação; a resposta é da equipa, não da aplicação</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <p class="flowtag">↕ fala com ↕</p>
+
+      <div class="layer-row">
+        <div class="layer-lbl"><span class="n">À volta</span><span class="s">outros sistemas</span><span class="f">A aplicação respeita-os e não os substitui.</span></div>
+        <div class="areas">
+          <details class="area ext">
+            <summary><span class="nm">Registo clínico oficial</span><span class="one">Por exemplo, o SClínico. Recebe texto para colar; nada lhe é alterado.</span></summary>
+            <ul>
+              <li>O registo oficial continua onde está</li>
+              <li>A aplicação gera texto estruturado (consulta, relato) que o profissional cola, sem integração obrigatória</li>
+            </ul>
+          </details>
+          <details class="area ext">
+            <summary><span class="nm">Lista oficial da instituição</span><span class="one">A inscrição oficial vive no sistema da instituição.</span></summary>
+            <ul>
+              <li>A aplicação lê a extração que a instituição dá e confere-a com os casos</li>
+              <li>Os tempos de espera calculam-se a partir dela, sem escrever no sistema da instituição</li>
+            </ul>
+          </details>
+          <details class="area ext">
+            <summary><span class="nm">App Equipas</span><span class="one">Escalas, ausências e salas do serviço. Outra aplicação da UBNIC.</span></summary>
+            <ul>
+              <li>Dá à UBNIC PROMs o calendário das salas e dos gabinetes e as sessões de bloco, para marcar cirurgias e consultas</li>
+              <li>Os feriados num pacote comum às duas</li>
+              <li>Cada aplicação só conhece da outra o que esta lhe entrega; nenhuma permissão clínica nasce de uma escala</li>
+            </ul>
+          </details>
+          <details class="area ext">
+            <summary><span class="nm">Canais de comunicação</span><span class="one">Correio eletrónico e SMS, da instituição ou de um fornecedor.</span></summary>
+            <ul>
+              <li>O canal escolhe-se por configuração: o da instituição ou um fornecedor externo</li>
+              <li>Só levam convites, lembretes e ligações de uso único, nunca conteúdo clínico</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="layer-row base">
+        <div class="layer-lbl"><span class="n">A base</span><span class="s">o que tudo usa</span></div>
+        <div class="areas">
+          <details class="area">
+            <summary><span class="nm">Base segura</span><span class="one">Contas, entrada, cifra, separação entre instituições e auditoria, por baixo de todas as peças.</span></summary>
+            <ul>
+              <li>Contas nominais por convite, com aprovação; segundo passo na entrada, com código no telemóvel; limite de tentativas</li>
+              <li>Dados pessoais cifrados campo a campo, com as chaves fora da base de dados</li>
+              <li>Cada instituição só vê o que é seu; pedir o que não é seu responde como se não existisse</li>
+              <li>Tudo o que muda fica na auditoria durante 10 anos, sem dados pessoais no registo</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="scheme-legend" aria-hidden="true">
+        <span><i></i> peça da aplicação</span>
+        <span><i class="hub"></i> o centro: o caso e a linha do tempo</span>
+        <span><i class="ext"></i> sistema de fora, que a aplicação respeita</span>
+      </div>
     </div>
   </div>
-</section>
-
-<!-- ============ PILOTO ============ -->
-<section id="piloto">
-  <div class="wrap">
-    <p class="sec-eyebrow">02 · Fase-piloto</p>
-    <h2>12–24 meses na Equipa de Joelho, com avaliação objetiva</h2>
-    <p>Um piloto circunscrito aos utentes da Equipa de Joelho do Serviço de Ortopedia, formalizado por <strong>protocolo de colaboração</strong> entre a ULS Matosinhos e a CPS Concept LDA, com critérios de avaliação definidos à partida e relatório final ao Conselho de Administração.</p>
-
-    <div class="grid2">
-      <div class="glass card">
-        <h3>Âmbito e condições propostas</h3>
-        <ul>
-          <li>Todos os utentes seguidos pela Equipa de Joelho — consulta, inscrição cirúrgica e seguimento pós-operatório (~50–200 utentes/ano)</li>
-          <li>Duração: 12–24 meses, com avaliação intercalar</li>
-          <li><strong>Sem custos de licenciamento durante o piloto</strong></li>
-          <li>Protocolo com anexo de proteção de dados (papéis, medidas, auditoria)</li>
-          <li>Reversibilidade total: exportação completa dos dados em formato aberto no fim do piloto, qualquer que seja a decisão</li>
-        </ul>
-      </div>
-      <div class="glass card">
-        <h3>Critérios de sucesso (a fixar em conjunto)</h3>
-        <ul>
-          <li>Taxa de resposta aos PROMs (ex.: alvo &gt; 60–70%)</li>
-          <li>Completude do registo estruturado por consulta</li>
-          <li>Tempo de registo por consulta (não pode aumentar a carga)</li>
-          <li>Satisfação da equipa clínica e dos utentes</li>
-          <li>Zero incidentes de segurança reportáveis</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="callout">
-      <strong>Consentimento durante o piloto:</strong> por orientação escrita da equipa de proteção de dados, a fase-piloto enquadra-se como investigação para validação da aplicação (Art. 9.º/2, al. j) RGPD) e o consentimento dos utentes é formalizado <strong>em papel</strong>; depois de assinado, é <strong>arquivado digitalmente na própria aplicação</strong>, associado ao registo do utente. Na utilização institucional plena, o tratamento passa a assentar na prestação de cuidados (Art. 9.º/2, al. h)), com dever de informação assegurado pelo médico e pela divulgação institucional.
-    </div>
   </div>
-</section>
 
-<!-- ============ PLATAFORMA ============ -->
-<section id="plataforma">
+  <div data-slide>
   <div class="wrap">
-    <p class="sec-eyebrow">03 · Plataforma</p>
-    <h2>No mesmo registo, o percurso cirúrgico completo</h2>
-    <p>Para medir PROMs, a aplicação acompanha necessariamente as consultas, a inscrição cirúrgica (LIC) e as cirurgias. Com esses dados no sistema, o mesmo registo sustenta — sem recolha adicional — um conjunto de capacidades de gestão do percurso cirúrgico. Estas capacidades <strong>estão construídas</strong> e podem ser demonstradas na aplicação atual — não dependem de desenvolvimento futuro.</p>
-
+    <p class="sec-eyebrow">02 · O esquema completo — quem a usa</p>
+    <h2>Cada pessoa vê o que o seu papel pede</h2>
+    <p>A aplicação serve toda a gente que toca no percurso do doente, e cada um vê o que precisa para o seu trabalho.</p>
     <div class="mini-grid">
-      <div class="mini">
-        <h3>Protocolos institucionais, versionados e com aprovação formal</h3>
-        <p>Cada protocolo segue um circuito de aprovação — rascunho, revisão, aprovado — em que a versão aprovada é imutável e cada transição fica registada em trilho de auditoria. O protocolo perioperatório da PTJ do serviço serviu de modelo de desenho: 30 fases do percurso, medicação, elegibilidade ambulatória e seguimento.</p>
-      </div>
-      <div class="mini">
-        <h3>Gestão da lista de inscritos com mais indicadores</h3>
-        <p>Cada inscrição regista a <strong>prioridade clínica e a duração esperada</strong> da cirurgia — o que permite um agendamento informado (encaixe por duração sem perder de vista a prioridade), a monitorização dos tempos máximos de resposta garantidos (TMRG) e das esperas longas, e o estado da preparação pré-operatória de cada utente. Os desvios de bloco ficam com motivo codificado, base para indicadores de acesso e eficiência — para além do que a LIC tradicional mostra.</p>
-      </div>
-      <div class="mini">
-        <h3>Catálogo clínico e materiais do bloco</h3>
-        <p>Um catálogo clínico com 315 elementos descritivos e a gestão dos materiais do bloco — inventário, caixas de artroscopia, concursos carregados tal como publicados — alimentam os protocolos e os pedidos de material associados a cada cirurgia, com rastreabilidade do pedido à utilização.</p>
-      </div>
-      <div class="mini">
-        <h3>Relatórios de atividade parametrizáveis</h3>
-        <p>Volume, técnicas, demoras, ambulatório vs. internamento, resultados — atualizados automaticamente a partir do registo, configuráveis pelo serviço e pela instituição.</p>
-      </div>
+      <div class="mini"><h3>Cirurgião e equipa clínica</h3><p>Os casos, as consultas, a lista de inscritos, o plano de cada sessão do bloco e o protocolo aplicado a cada doente.</p></div>
+      <div class="mini"><h3>Enfermagem, anestesia e medicina física</h3><p>Os passos do protocolo que lhes cabem, registados por quem os faz.</p></div>
+      <div class="mini"><h3>Fisioterapeuta</h3><p>A vista de reabilitação: restrições, exercícios e etapas. Também de fora da instituição, só para os casos que lhe são enviados.</p></div>
+      <div class="mini"><h3>Administrativa</h3><p>Os contactos, a lista, os agendamentos e as desmarcações, com os textos e os guiões para falar com o doente.</p></div>
+      <div class="mini"><h3>Administrador local e responsáveis pelos protocolos</h3><p>Escrevem e aprovam os protocolos, com versões, e mantêm o inventário do bloco.</p></div>
+      <div class="mini"><h3>Curador da lista comum</h3><p>Valida o que cada material é, numa lista igual para todas as instituições.</p></div>
+      <div class="mini"><h3>Delegado comercial</h3><p>Vê o que vai ser preciso do seu material, nunca o nome do doente nem dados clínicos. O material das outras empresas responde como se não existisse.</p></div>
+      <div class="mini"><h3>O doente</h3><p>Entra por uma ligação, sem palavra-passe, responde aos questionários e vê a informação do seu percurso.</p></div>
     </div>
-
-    <details class="layer">
-      <summary>Exemplo — protocolo PTJ (prótese total do joelho)</summary>
-      <div class="layer-body">
-        <p>O protocolo perioperatório da PTJ, elaborado pela Equipa de Joelho com base em evidência (ERAS 2020, CHEST 2022, ESAIC 2022, DGS 026/2012), está carregado e aprovado na aplicação e ilustra o que a aplicação operacionaliza:</p>
-        <ul>
-          <li><strong>Percurso em 30 fases:</strong> do pré-operatório à alta e domicílio, com as ações de cada interveniente — cirurgião, anestesiologia, enfermagem, fisioterapia — e a variante de ambulatório.</li>
-          <li><strong>Dados cirúrgicos e material:</strong> implantes standard e de constrição (com critérios de escolha), requisitos pré-operatórios (ex.: HbA1c, função renal) conferidos pelos profissionais na inscrição.</li>
-          <li><strong>Medicação perioperatória:</strong> esquemas definidos no protocolo, consultáveis por cada interveniente na fase respetiva do percurso.</li>
-          <li><strong>Consentimento informado estruturado:</strong> diagnóstico, procedimento, benefícios, riscos quantificados e alternativas, gerado a partir do protocolo.</li>
-          <li><strong>Elegibilidade ambulatória:</strong> critérios sociais e clínicos do protocolo, registados de forma sistemática na consulta de decisão para apoiar a avaliação pelo médico.</li>
-          <li><strong>Seguimento:</strong> sinais de alarme, medidas graduadas, programa de fisioterapia e calendário de PROMs pós-operatórios, que alimentam a comunicação com o utente.</li>
-        </ul>
-        <p>A aplicação é agnóstica à especialidade: os protocolos são configuráveis, pelo que o alargamento a outras equipas cirúrgicas não exige desenvolvimento novo. A aplicação organiza a informação e operacionaliza os protocolos aprovados pelo serviço — a decisão clínica é sempre dos profissionais.</p>
-      </div>
-    </details>
+  </div>
   </div>
 </section>
 
-<!-- ============ PERCURSO DO UTENTE ============ -->
-<section id="percurso">
+<!-- ============ TRÊS FORMAS DE USAR ============ -->
+<section id="formas">
+  <div data-slide>
   <div class="wrap">
-    <p class="sec-eyebrow">03 · Percurso do utente</p>
-    <h2>Da efetivação da consulta à alta — quem faz o quê, e onde</h2>
-    <p>O quadro seguinte percorre o percurso típico de um utente cirúrgico (ex.: prótese total do joelho) e mostra, em cada momento, o papel do <strong>utente</strong>, dos <strong>profissionais</strong>, do <strong>SClínico</strong> e das <strong>restantes aplicações do hospital</strong>. O núcleo da aplicação é a recolha sistemática de PROMs e o registo estruturado <span class="pill ok">núcleo</span>; sobre essa mesma informação, a aplicação operacionaliza os protocolos aprovados do serviço <span class="pill">extra</span>. O SClínico mantém-se sempre o registo clínico oficial — a aplicação não o substitui, gera texto estruturado para nele ser colado.</p>
+    <p class="sec-eyebrow">03 · Três formas de usar</p>
+    <h2>A mesma aplicação, em três formas</h2>
+    <p>O código é o mesmo nas três; muda onde corre e o que lá entra. Os <strong>catálogos comuns</strong> (os termos clínicos e a lista comum de materiais) mantêm-se num só sítio, o servidor central da UBNIC, e chegam às outras instalações <strong>só de leitura</strong>. Os dados dos doentes nunca fazem o caminho inverso.</p>
 
-    <div class="tbl-wrap tbl-journey"><table>
-      <thead><tr><th>Momento</th><th>Utente</th><th>Profissionais</th><th>SClínico</th><th>Aplicações do hospital</th></tr></thead>
-      <tbody>
-        <tr>
-          <td>1 · Efetivação da consulta <span class="pill ok">núcleo</span></td>
-          <td>Recebe por SMS a ligação ao questionário — genérico ou adaptado ao tema da consulta — e responde no telemóvel, sem palavra-passe.</td>
-          <td>—</td>
-          <td>Consulta efetivada na agenda, como hoje.</td>
-          <td>Envio pela aplicação de SMS institucional (integração a validar com a DTI).</td>
-        </tr>
-        <tr>
-          <td>2 · Sala de espera <span class="pill ok">núcleo</span></td>
-          <td>Termina o questionário, se ainda não o fez.</td>
-          <td>O painel do médico mostra o estado de cada utente: presente · a responder · respondido.</td>
-          <td>—</td>
-          <td>—</td>
-        </tr>
-        <tr>
-          <td>3 · Consulta <span class="pill ok">núcleo</span></td>
-          <td>Consulta apoiada na informação que o próprio forneceu.</td>
-          <td>Registo rápido e estruturado das observações; a decisão é, como sempre, do médico.</td>
-          <td>A aplicação gera o texto do registo, que o médico cola no SClínico — o registo oficial.</td>
-          <td>—</td>
-        </tr>
-        <tr>
-          <td>4 · Proposta de cirurgia <span class="pill">extra</span></td>
-          <td>Recebe, impressos a partir do protocolo, a informação sobre a cirurgia e o consentimento informado.</td>
-          <td>Proposta registada de forma estruturada (ex.: PTJ direita, material NexGen, conforme protocolo).</td>
-          <td>Proposta e consentimento seguem o circuito oficial.</td>
-          <td>Requisição do estudo pré-operatório e inscrição na LIC, preparadas segundo o protocolo.</td>
-        </tr>
-        <tr>
-          <td colspan="5" style="background:rgba(59,135,123,0.06);">
-            <strong style="color:var(--color-primary-dark);font-family:var(--font-mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;">Extra — além dos PROMs</strong><br>
-            No momento da decisão, a aplicação integra o necessário segundo os protocolos aprovados do serviço: requisição do estudo pré-operatório, inscrição na LIC, impressão da informação ao utente e do consentimento informado. Um só registo estruturado, todos os passos do protocolo.
-          </td>
-        </tr>
-        <tr>
-          <td>5 · Agendamento <span class="pill">extra</span> <span class="pill ok">núcleo</span></td>
-          <td>Se a data cirúrgica ficar a mais de 8 semanas do questionário recolhido, recebe automaticamente novo questionário — o resultado pré-operatório fica sempre atual.</td>
-          <td>O secretariado agenda com a informação estruturada à vista: elegibilidade ambulatória, requisitos do protocolo, prioridade.</td>
-          <td>—</td>
-          <td>Agendamento cirúrgico nos sistemas habituais.</td>
-        </tr>
-        <tr>
-          <td>6 · Consulta pré-operatória (enfermagem / MFR) <span class="pill">extra</span></td>
-          <td>Recebe ensino e informação segundo o protocolo do serviço.</td>
-          <td>Recolha estruturada de enfermagem e MFR, definida no protocolo.</td>
-          <td>Registo oficial, com texto gerado pela aplicação.</td>
-          <td>—</td>
-        </tr>
-        <tr>
-          <td>7 · Bloco operatório <span class="pill">extra</span></td>
-          <td>—</td>
-          <td>Cada interveniente — cirurgião, anestesiologia, enfermagem — vê a informação estruturada do protocolo relevante para o seu contexto.</td>
-          <td>Registos oficiais do bloco, como hoje.</td>
-          <td>Sistemas do bloco, como hoje.</td>
-        </tr>
-        <tr>
-          <td>8 · Reabilitação <span class="pill">extra</span></td>
-          <td>Programa de reabilitação claro, com fases e objetivos definidos no protocolo.</td>
-          <td>Protocolo de reabilitação estruturado, igual para toda a equipa.</td>
-          <td>Registo oficial das sessões, como hoje.</td>
-          <td>—</td>
-        </tr>
-        <tr>
-          <td>9 · Seguimento e alta <span class="pill ok">núcleo</span></td>
-          <td>PROMs pós-operatórios às 2 semanas, 6 semanas, 6 meses e 12 meses.</td>
-          <td>Registos estruturados nas consultas pós-operatórias; alta para o médico de família com carta estruturada gerada pela aplicação.</td>
-          <td>Carta de alta e registos no circuito oficial.</td>
-          <td>—</td>
-        </tr>
-      </tbody>
-    </table></div>
-    <p style="font-size:12.5px;color:var(--ink-muted);"><span class="pill ok">núcleo</span> recolha de PROMs e registo estruturado — a razão de ser da aplicação · <span class="pill">extra</span> operacionalização dos protocolos aprovados do serviço sobre a mesma informação, sem recolha adicional.</p>
-  </div>
-</section>
-
-<!-- ============ TÉCNICO / DTI ============ -->
-<section id="tecnico">
-  <div class="wrap">
-    <p class="sec-eyebrow">04 · Arquitetura e integrações</p>
-    <h2>Preparado para funcionar onde o hospital decidir</h2>
-    <p>A aplicação é <strong>contentorizada e agnóstica à infraestrutura</strong>: corre integralmente em Docker numa única máquina virtual. A decisão de alojamento — datacenter da ULSM (on-prem) ou serviço gerido pela CPS Concept com DPA — fica em aberto para avaliação conjunta com a DTI, sem alterar a aplicação.</p>
-
-    <div class="grid2">
-      <div class="glass card">
-        <h3>Opção A — On-prem (datacenter ULSM)</h3>
-        <ul>
-          <li>Dados fisicamente dentro do hospital</li>
-          <li>VM única: 4 vCPU, 8–16 GB RAM, ~100 GB — requisitos modestos</li>
-          <li>Rede interna; sem exposição à internet exceto o acesso dos utentes aos PROMs</li>
-          <li>CPS Concept faz manutenção aplicacional mediante acesso acordado com a DTI</li>
-        </ul>
+    <div class="glass topo" aria-label="Como as três formas se ligam">
+      <div class="topo-central">
+        <div class="arch-node hot"><div class="t">Servidor central UBNIC</div><div class="d">a instalação sem doentes · onde vivem os catálogos comuns</div></div>
       </div>
-      <div class="glass card">
-        <h3>Opção B — Serviço gerido (CPS Concept)</h3>
-        <ul>
-          <li>Alojamento em Portugal, operado como subcontratante com DPA (Art. 28.º)</li>
-          <li>Sem esforço de infraestrutura para a DTI</li>
-          <li>Encriptação campo a campo — dados ilegíveis mesmo com acesso à máquina</li>
-          <li>Auditoria e backups já implementados e testados</li>
-        </ul>
+      <div class="topo-links" aria-hidden="true">
+        <span>usa-se diretamente</span>
+        <span class="ok">↓ catálogos, só de leitura</span>
+        <span class="ok">↓ catálogos, só de leitura · <span class="no">dados de doentes ✕</span></span>
+      </div>
+      <p class="topo-note" aria-hidden="true">↓ os catálogos descem, só de leitura · os dados de doentes nunca sobem</p>
+      <div class="topo-row">
+        <div class="arch-node"><div class="t">1 · Sem doentes</div><div class="d">protocolos, material e documentos do bloco</div></div>
+        <div class="arch-node"><div class="t">2 · Alojada no servidor UBNIC</div><div class="d">o produto completo, com doentes</div></div>
+        <div class="arch-node"><div class="t">3 · Instalada na instituição</div><div class="d">o produto completo, dentro de portas</div></div>
       </div>
     </div>
 
-    <details class="layer">
-      <summary>Detalhe técnico — pilha aplicacional</summary>
-      <div class="layer-body">
-        <ul>
-          <li><strong>Serviços:</strong> aplicação web + API, PostgreSQL 16, Redis (filas de tarefas), MinIO (documentos/imagens), geração de documentos — tudo em contentores numa rede interna Docker, sem portas publicadas além do proxy.</li>
-          <li><strong>Autenticação de profissionais:</strong> contas nominais com <em>hashing</em> <code>argon2id</code>, sessões JWT de 15 minutos, perfis de acesso (RBAC) por função clínica e filtragem por unidade na camada de dados. Contas criadas <strong>apenas por convite</strong>, com aprovação prévia — sem auto-registo. Integração futura com diretório institucional (LDAP/AD) é possível.</li>
-          <li><strong>Acesso dos utentes:</strong> ligações seguras de uso único (PROMs e portal), sem palavra-passe.</li>
-          <li><strong>Isolamento por organização:</strong> imposto na camada de dados em todas as consultas e verificado por testes automáticos — qualquer tentativa de acesso a dados de outra organização responde como se o registo não existisse (<code>404</code>).</li>
-          <li><strong>Auditoria:</strong> registo imutável de leituras e escritas (quem, o quê, quando, de onde, e o que mudou — referido por identificadores, nunca por dados pessoais de utentes), retenção 10 anos.</li>
-          <li><strong>Encriptação:</strong> <code>AES-256-GCM</code> campo a campo nos dados pessoais e de saúde; pesquisa por índices cegos (<code>HMAC-SHA256</code>) — pesquisar sem expor os dados; chaves fora da base de dados. <code>TLS 1.3</code> em trânsito.</li>
-          <li><strong>Estado:</strong> estas medidas estão implementadas e cobertas por testes automáticos que correm a cada alteração do software.</li>
-          <li><strong>Cópias de segurança:</strong> diárias, com cópia offline cifrada e <strong>teste de restauro mensal obrigatório</strong>. RPO 24 h, RTO 4 h.</li>
-        </ul>
-      </div>
-    </details>
+    <div class="forms">
+      <article class="glass form-card">
+        <span class="tag"><span class="pill">1 · Sem doentes</span></span>
+        <h3>Os protocolos e o bloco, sem registar doentes</h3>
+        <p class="for">Para equipas que querem aplicar os seus protocolos e preparar as sessões do bloco sem guardar dados de doentes, no público ou no privado.</p>
+        <dl>
+          <dt>O que tem</dt>
+          <dd>Os protocolos (consultar, escrever, aprovar), os catálogos, o material e o inventário do bloco; o plano de cada sessão, com o documento para o bloco e a lista do material; o guia para o fisioterapeuta e os documentos genéricos para o doente.</dd>
+          <dt>Onde ficam os dados</dt>
+          <dd>No servidor UBNIC ficam só protocolos, catálogos e material. <strong>O que se escreve sobre cada caso do plano fica no computador de quem o escreve</strong>: guarda-se num ficheiro próprio e imprime-se em PDF.</dd>
+          <dt>O que sai da instituição</dt>
+          <dd><strong>Nada de doentes, porque nada de doentes entra.</strong> As partes da aplicação que tratam doentes não existem nesta instalação.</dd>
+        </dl>
+      </article>
+      <article class="glass form-card">
+        <span class="tag"><span class="pill">2 · Alojada no servidor UBNIC</span></span>
+        <h3>O produto completo, sem infraestrutura própria</h3>
+        <p class="for">Para instituições e equipas que querem todo o esquema, com doentes, sem instalar nem manter servidores.</p>
+        <dl>
+          <dt>O que tem</dt>
+          <dd>Tudo o que está no esquema: o caso e a linha do tempo, a consulta, a lista e o agendamento, o plano do bloco, os documentos, os questionários e os indicadores.</dd>
+          <dt>Onde ficam os dados</dt>
+          <dd>No servidor UBNIC, em Portugal, cifrados campo a campo, com as chaves fora da base. Cada instituição só vê o que é seu. <strong>A instituição é a responsável pelos dados</strong>; a CPS Concept trata-os por conta dela, com contrato (Art. 28.º do RGPD).</dd>
+          <dt>O que sai da instituição</dt>
+          <dd>Os dados vivem no servidor UBNIC, ao abrigo desse contrato. A entrada chega por um túnel cifrado, sem portas abertas no servidor; as cópias de segurança são cifradas e o restauro está ensaiado.</dd>
+        </dl>
+      </article>
+      <article class="glass form-card">
+        <span class="tag"><span class="pill">3 · Instalada na instituição</span></span>
+        <h3>O produto completo, dentro de portas</h3>
+        <p class="for">Para instituições que querem os dados dos doentes nos seus próprios servidores.</p>
+        <dl>
+          <dt>O que tem</dt>
+          <dd>O mesmo produto completo, com o mesmo código, numa máquina virtual do centro de dados da instituição.</dd>
+          <dt>Onde ficam os dados</dt>
+          <dd><strong>Só na instituição.</strong> Corre na rede interna; de fora, só as ligações dos questionários aos doentes, pela entrada que a informática da instituição definir. As mensagens saem pelos canais da instituição e as cópias de segurança ficam onde ela decidir.</dd>
+          <dt>O que sai da instituição</dt>
+          <dd><strong>Nada de dados de doentes.</strong> A instalação liga-se ao servidor central só para <strong>receber os catálogos</strong> comuns, só de leitura, com as versões guardadas. A manutenção faz-se com o acesso que a instituição acordar, e fica registada na auditoria.</dd>
+        </dl>
+      </article>
+    </div>
 
     <details class="layer">
-      <summary>Detalhe técnico — integrações a discutir com a DTI</summary>
+      <summary>Detalhe — as três formas lado a lado</summary>
       <div class="layer-body">
-        <p>Nenhuma integração é bloqueante para o arranque do piloto — há modo degradado manual para todas. Por ordem de valor:</p>
-        <ul>
-          <li><strong>1 · Envio de PROMs ligado à agenda:</strong> o cenário ideal é o utente receber o questionário pelos canais do hospital (SMS/email institucionais), momentos antes ou dias antes da consulta agendada. Requer acesso à agenda (SONHO/SClínico) — por webservice, export periódico, ou, no arranque, marcação manual na aplicação.</li>
-          <li><strong>2 · Canais de comunicação institucionais:</strong> envio de SMS/email através do gateway do hospital, em alternativa a fornecedores externos.</li>
-          <li><strong>3 · Cópia para o SClínico:</strong> cada registo gera um relatório em texto que o médico cola no SClínico — sem integração técnica necessária. Integração futura (ex.: via SPMS) pode automatizar este passo.</li>
-          <li><strong>4 · Autenticação institucional:</strong> integração com o diretório do hospital (LDAP/AD/SSO) para contas de profissionais, em fase posterior.</li>
-        </ul>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th></th><th>Sem doentes</th><th>Alojada no servidor UBNIC</th><th>Instalada na instituição</th></tr></thead>
+          <tbody>
+            <tr><td>Dados de doentes</td><td>Não entram</td><td>Sim, cifrados</td><td>Sim, cifrados</td></tr>
+            <tr><td>Onde corre</td><td>Servidor UBNIC</td><td>Servidor UBNIC, em Portugal</td><td>Centro de dados da instituição</td></tr>
+            <tr><td>Quem guarda os dados</td><td>—</td><td>CPS Concept, por conta da instituição (Art. 28.º RGPD)</td><td>A instituição</td></tr>
+            <tr><td>Catálogos comuns</td><td>Vivem aqui</td><td>Recebidos, só de leitura</td><td>Recebidos, só de leitura</td></tr>
+            <tr><td>Ligação ao servidor central</td><td>É o servidor central</td><td>—</td><td>Só para receber catálogos</td></tr>
+            <tr><td>Mensagens aos doentes</td><td>Nenhumas</td><td>Correio e SMS por fornecedor</td><td>Pelos canais da instituição</td></tr>
+            <tr><td>Cópias de segurança</td><td>Cifradas, restauro ensaiado</td><td>Cifradas, restauro ensaiado</td><td>Destino e guarda definidos pela instituição</td></tr>
+            <tr><td>Manutenção</td><td>CPS Concept</td><td>CPS Concept</td><td>CPS Concept, com o acesso acordado, registado na auditoria</td></tr>
+          </tbody>
+        </table></div>
+        <p>Nada no código depende de uma forma em particular: a forma escolhe-se por configuração, e a aplicação é a mesma nas três.</p>
       </div>
     </details>
+  </div>
   </div>
 </section>
 
 <!-- ============ PROTEÇÃO DE DADOS ============ -->
 <section id="dados">
   <div class="wrap">
-    <p class="sec-eyebrow">04 · Proteção de dados</p>
+    <p class="sec-eyebrow">04 · Proteção de dados e segurança</p>
     <h2>Proteção de dados desde a conceção</h2>
-    <p>As medidas técnicas descritas abaixo <strong>estão implementadas e são verificadas por testes automáticos</strong> — não são compromissos futuros. Na adoção institucional, a documentação será formalizada com a ULSM como responsável pelo tratamento, em articulação com a equipa de proteção de dados do hospital.</p>
+    <p>As garantias estão no código e são provadas por testes automáticos, incluindo as <strong>recusas</strong>: pedir o que não é seu responde como se não existisse.</p>
 
     <div class="cards3">
       <div class="glass card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"/><circle cx="12" cy="15" r="1.6"/></svg></div>
         <h3>Segurança técnica</h3>
-        <p>Encriptação <span class="mono">AES-256-GCM</span> campo a campo com pesquisa por índices cegos, <span class="mono">TLS 1.3</span>, acessos por perfil e por unidade, isolamento por organização verificado por testes automáticos, contas apenas por convite com aprovação, auditoria imutável de 10 anos sem dados pessoais, backups cifrados testados mensalmente.</p>
+        <ul>
+          <li>Dados pessoais cifrados campo a campo, com as chaves fora da base de dados</li>
+          <li>Contas nominais por convite, segundo passo na entrada e limite de tentativas</li>
+          <li>Cada instituição só vê o que é seu; quem administra a plataforma não vê doentes</li>
+          <li>Auditoria de 10 anos, sem dados pessoais no registo</li>
+          <li>Cópias de segurança cifradas, com restauro ensaiado</li>
+        </ul>
       </div>
       <div class="glass card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L4.5 6V11C4.5 15.5 7.5 19.5 12 21C16.5 19.5 19.5 15.5 19.5 11V6L12 3Z"/><path d="M9.5 12L11.5 14L15 10"/></svg></div>
-        <h3>Governança</h3>
-        <p>AIPD/DPIA e ROPA elaboradas; procedimentos de incidentes (notificação CNPD 72 h) e de direitos dos titulares (30 dias) formalizados; formação RGPD obrigatória da equipa antes do acesso.</p>
+        <h3>Os dados são da instituição</h3>
+        <ul>
+          <li>A instituição é a responsável pelo tratamento; a CPS Concept fornece o software e, quando aloja, é subcontratante</li>
+          <li>A avaliação de impacto é feita com a instituição e assinada por ela</li>
+          <li>Os direitos do doente (acesso, exportação, esquecimento) e os prazos de conservação estão na aplicação</li>
+          <li>Cada estudo de investigação sobre os dados segue a comissão de ética</li>
+        </ul>
       </div>
       <div class="glass card">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V12L16 14"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <h3>Nada existe só no UBNIC</h3>
-        <p>O SClínico mantém-se como registo primário, com cópia em texto de cada registo relevante. Exportação completa em formato aberto garantida — o hospital nunca fica refém da aplicação.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ QUE DADOS SAEM ============ -->
-<section id="saida">
-  <div class="wrap">
-    <p class="sec-eyebrow">04 · Saída de dados</p>
-    <h2>Que dados saem da instituição?</h2>
-    <p>Resposta direta: <strong>nesta fase inicial, a comunicação para fora da instituição limita-se a dois casos</strong>, ambos desenhados para expor o mínimo indispensável — e ambos com os limites impostos tecnicamente, não por regulamento interno.</p>
-
-    <div class="grid2">
-      <div class="glass card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20C5 16.7 8.1 14.5 12 14.5C15.9 14.5 19 16.7 19 20"/></svg></div>
-        <h3>a) O utente — a sua área pessoal</h3>
+        <h3>Nada existe só aqui</h3>
         <ul>
-          <li>Acede quando quiser — identifica-se e recebe no seu contacto uma ligação segura de uso único, sem palavra-passe e sem conta permanente; recebe também ligações diretas para responder aos PROMs e para a consulta</li>
-          <li>Vê <strong>apenas os seus próprios dados</strong>: questionários e informação do seu percurso</li>
-          <li>Nenhum dado de outros utentes é alcançável a partir desta área</li>
-        </ul>
-      </div>
-      <div class="glass card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8H20V19C20 20.1 19.1 21 18 21H6C4.9 21 4 20.1 4 19V8Z"/><path d="M8 8V6C8 4.9 8.9 4 10 4H14C15.1 4 16 4.9 16 6V8"/></svg></div>
-        <h3>b) Delegados comerciais — só agendamentos com o seu material</h3>
-        <ul>
-          <li>Veem <strong>somente</strong>: data, hora, número de processo <strong>incompleto</strong> (pseudonimizado) e o material a preparar</li>
-          <li><strong>Nunca o nome. Nunca dados clínicos.</strong></li>
-          <li>Cada fornecedor vê apenas os agendamentos com o seu próprio material — limite imposto tecnicamente na camada de dados e verificado por testes automáticos</li>
+          <li>O registo clínico oficial continua a ser a fonte primária e recebe o texto de cada registo relevante</li>
+          <li>A lista oficial de inscritos continua no sistema da instituição</li>
+          <li>Quando falta um dado, a aplicação diz «por determinar» em vez de inventar um valor</li>
         </ul>
       </div>
     </div>
 
+    <h3 style="margin-top:30px;">O que sai, e o que não sai</h3>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Para quem</th><th>O que vê ou recebe</th><th>O que nunca vê</th></tr></thead>
+      <tbody>
+        <tr><td>O doente</td><td>Os seus questionários e a informação do seu percurso, por ligação de uso único</td><td>Dados de qualquer outro doente</td></tr>
+        <tr><td>Delegado comercial</td><td>O que vai ser preciso do material da sua empresa</td><td>O nome do doente, dados clínicos, o material das outras empresas</td></tr>
+        <tr><td>Mensagens (correio, SMS)</td><td>Convites, lembretes e ligações</td><td>Conteúdo clínico</td></tr>
+        <tr><td>Registos técnicos e avisos da infraestrutura</td><td>O estado da máquina: o que falhou</td><td>Dados de doentes, credenciais, conteúdo da aplicação</td></tr>
+        <tr><td>Servidor central (instalação na instituição)</td><td>Nada: a instalação só recebe catálogos</td><td>Dados de doentes</td></tr>
+      </tbody>
+    </table></div>
     <div class="callout commit">
-      <strong>Mais nada sai.</strong> A aplicação não recorre a serviços externos: sem CDNs, sem análises de terceiros — tudo é servido pela própria instalação (<em>self-hosted</em>). As cópias de segurança são cifradas. Qualquer alargamento futuro destas comunicações será apresentado previamente à equipa de proteção de dados do hospital.
+      <strong>Mais nada sai.</strong> Qualquer alargamento destas comunicações é apresentado antes à equipa de proteção de dados da instituição.
     </div>
   </div>
 </section>
 
-<!-- ============ TRANSPARÊNCIA ============ -->
-<section id="transparencia">
+<!-- ============ FRONTEIRA CLÍNICA ============ -->
+<section id="fronteira">
   <div class="wrap">
-    <p class="sec-eyebrow">05 · Transparência</p>
-    <h2>Declaração de interesses e processo de decisão</h2>
-    <p>O proponente, Dr. João Pedro Campos, é simultaneamente médico da Equipa de Joelho do HPH e sócio-gerente da CPS Concept LDA, que desenvolve o UBNIC. Este facto é declarado desde o início e determina o desenho do processo:</p>
-    <div class="glass card" style="max-width:760px;">
-      <ul>
-        <li><strong>Declaração de interesses formal</strong> apresentada ao Conselho de Administração juntamente com a proposta</li>
-        <li>A avaliação e a decisão de adoção são <strong>integralmente do lado do hospital</strong> (CA, DTI, equipa de proteção de dados), sem participação do proponente nessa qualidade</li>
-        <li>Piloto <strong>sem custos</strong>, nas condições e com os critérios de avaliação descritos na secção 02</li>
-        <li>Eventual aquisição posterior segue o <strong>procedimento de contratação pública aplicável</strong></li>
-      </ul>
+    <p class="sec-eyebrow">05 · Fronteira clínica</p>
+    <h2>Apresentar, nunca decidir</h2>
+    <p>A UBNIC PROMs organiza e mostra a informação pelo que a equipa escolheu ou fez. Onde um protocolo escreve uma condição sobre o estado do doente, a aplicação mostra o texto do protocolo, igual para todos, e a decisão fica com uma pessoa.</p>
+
+    <blockquote class="quote">
+      «Sistema de informação clínica para registo de doentes e organização do trabalho das equipas segundo os protocolos aprovados pelo serviço. Mostra o percurso de cada caso de acordo com as escolhas que os profissionais registam. Não avalia dados clínicos do doente nem presta apoio à decisão clínica; as decisões clínicas são dos profissionais de saúde.»
+      <span class="src">A finalidade da aplicação</span>
+    </blockquote>
+
+    <div class="isnot">
+      <div class="glass card">
+        <h3>O que é</h3>
+        <ul>
+          <li>Um sistema de informação clínica: regista, organiza e apresenta</li>
+          <li>A forma operacional dos protocolos que o serviço aprovou; o conteúdo clínico é do serviço</li>
+          <li>Uma fonte de indicadores de gestão e de dados para investigação, contados a partir do que foi registado</li>
+        </ul>
+      </div>
+      <div class="glass card">
+        <h3>O que não é</h3>
+        <ul>
+          <li><strong>Não é um dispositivo médico.</strong> Não diagnostica, não propõe tratamento, não classifica doentes nem os ordena por gravidade</li>
+          <li><strong>Não substitui o registo clínico oficial</strong>: gera texto para lá colar</li>
+          <li><strong>Não contacta o doente por conta própria</strong> além dos convites e lembretes dos questionários</li>
+        </ul>
+      </div>
     </div>
+
+    <details class="layer">
+      <summary>Detalhe — e o apoio à decisão?</summary>
+      <div class="layer-body">
+        <p>O apoio à decisão clínica no joelho é <strong>outro produto da UBNIC, uma aplicação à parte</strong>, tratada como dispositivo médico. As duas não partilham código: a separação é verificada por máquina a cada alteração, porque é um controlo regulatório, e qualquer funcionalidade da UBNIC PROMs que se aproxime de uma decisão clínica obriga a reavaliar essa fronteira antes de ser desenhada.</p>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- ============ EQUIPA ============ -->
-<section id="equipa">
+<!-- ============ CONTACTO ============ -->
+<section id="contacto">
   <div class="wrap">
-    <p class="sec-eyebrow">05 · Equipa</p>
-    <h2>Equipa de Joelho — Serviço de Ortopedia e Traumatologia, HPH</h2>
+    <p class="sec-eyebrow">06 · Contacto e transparência</p>
+    <h2>Quem faz a UBNIC PROMs</h2>
+    <p>A UBNIC PROMs é desenvolvida e mantida pela <strong>CPS Concept LDA</strong>. O responsável pelo desenvolvimento, o Dr. João Pedro Campos, é médico ortopedista e sócio-gerente da CPS Concept; este facto declara-se desde o início, e a decisão de adotar a aplicação é sempre da instituição.</p>
     <div class="team">
       <div class="glass member">
-        <div class="nm">Dr. João Pedro Campos</div>
-        <div class="rl">Assistente Hospitalar · Proponente</div>
-        <div class="om">OM 60079</div>
-        <div class="tag"><span class="pill">CPS Concept LDA — declaração de interesses</span></div>
-      </div>
-      <div class="glass member">
-        <div class="nm">Dr. José Manuel Araújo</div>
-        <div class="rl">Diretor de Serviço · Apoia o projeto</div>
-        <div class="om">OM 33339</div>
-      </div>
-      <div class="glass member">
-        <div class="nm">Dr. Carlos Arce</div>
-        <div class="rl">Assistente Hospitalar</div>
-        <div class="om">OM 37163</div>
-      </div>
-      <div class="glass member">
-        <div class="nm">Dr. Pedro Mendes Santos</div>
-        <div class="rl">Interno de Formação Específica</div>
-        <div class="om">OM 68439</div>
-      </div>
-      <div class="glass member">
-        <div class="nm">Dr. José Miguel Costa</div>
-        <div class="rl">Interno de Formação Específica</div>
-        <div class="om">OM 71875</div>
-      </div>
-      <div class="glass member">
         <div class="nm">CPS Concept LDA</div>
-        <div class="rl">Fornecedor de software · Subcontratante</div>
+        <div class="rl">Fornecedor de software · subcontratante quando aloja</div>
         <div class="om">NIF 516286153</div>
-        <div class="tag"><span class="pill">dr.joaopedro.campos@gmail.com</span></div>
+      </div>
+      <div class="glass member">
+        <div class="nm">Contacto</div>
+        <div class="rl">Dr. João Pedro Campos</div>
+        <div class="tag"><a class="pill" href="mailto:dr.joaopedro.campos@gmail.com" style="text-decoration:none;">dr.joaopedro.campos@gmail.com</a></div>
       </div>
     </div>
   </div>
@@ -990,9 +1139,9 @@
 <footer>
   <div class="wrap">
     <div class="frow">
-      <span><strong>UBNIC</strong> · Proposta de integração institucional — Equipa de Joelho, HPH / ULS Matosinhos</span>
-      <span>Contacto: Dr. João Pedro Campos · <a href="mailto:dr.joaopedro.campos@gmail.com">dr.joaopedro.campos@gmail.com</a> · <span class="mono">+351 910 955 766</span></span>
+      <span><strong>UBNIC PROMs</strong> · Sistema de informação clínica</span>
       <span>CPS Concept LDA · NIF <span class="mono">516286153</span></span>
+      <span><a href="mailto:dr.joaopedro.campos@gmail.com">dr.joaopedro.campos@gmail.com</a></span>
     </div>
   </div>
 </footer>
