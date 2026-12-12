@@ -524,7 +524,9 @@
   position: relative; font-family: var(--font-sans); color: var(--t1); font-size: 14px; line-height: 1.45; text-align: left;
 }
 .cr-root *, .cr-root *::before, .cr-root *::after { box-sizing: border-box; }
-.cr-root button { font-family: inherit; color: inherit; }
+.cr-root :where(button) { font-family: inherit; color: inherit; }
+/* a tinta das etiquetas é sempre escura sobre os pastel do esquema, nos dois temas (≥ 4,5:1) */
+.cr-root .cr-ent { color: var(--cr-tinta); }
 .cr-root :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 /* Barra de cima: papel, colunas, legenda */
