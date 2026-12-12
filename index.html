@@ -506,7 +506,8 @@
    Cronologia da articulação — estilos. Prefixo `cr-`; tudo escopado a `.cr-root`, para se poder colar noutra
    página sem colidir. Os tokens são os do brand kit (~/Developer/ubnic-brand-kit/lib/ubnic.css), copiados com
    os MESMOS nomes, só dentro de `.cr-root`: no ecrã verdadeiro vêm do kit e não se redefinem. Não se mudam aqui.
-   As cores das categorias (laranja, azul, verde, vermelho) são as do esquema do dono (4/12), não do kit.
+   As cores das categorias (laranja, azul, verde) são as do esquema do dono (4/12), não do kit; o desporto restrito
+   passou de vermelho a âmbar suave por decisão do dono (12/12).
    ===================================================================================================== */
 .cr-root {
   --bg: #f4f7f6; --paper: #fcfdfd; --s1: rgba(255,255,255,0.70); --s2: rgba(255,255,255,0.50); --s3: rgba(255,255,255,0.85); --s4: #e8eeec;
@@ -520,7 +521,7 @@
   --sh-card: 0 4px 14px -6px rgba(44,62,80,0.13); --sh-pop: 0 6px 18px -4px rgba(44,62,80,0.18);
   --focus-ring: 0 0 0 3px rgba(59,135,123,0.15);
   /* categorias do esquema do dono; o texto por cima é sempre escuro (contraste ≥ 4,5:1 nos quatro) */
-  --cr-laranja: #f4a582; --cr-azul: #a9cbea; --cr-protocolo: #86b6e6; --cr-verde: #8fd694; --cr-vermelho: #f59a8c; --cr-tinta: #1d2b38;
+  --cr-laranja: #f4a582; --cr-azul: #a9cbea; --cr-protocolo: #86b6e6; --cr-verde: #8fd694; --cr-restrito: #f1d07e; --cr-tinta: #1d2b38;
   position: relative; font-family: var(--font-sans); color: var(--t1); font-size: 14px; line-height: 1.45; text-align: left;
 }
 .cr-root *, .cr-root *::before, .cr-root *::after { box-sizing: border-box; }
@@ -594,7 +595,7 @@
 .cr-azul { background: var(--cr-azul); }
 .cr-protocolo { background: var(--cr-protocolo); }
 .cr-verde { background: var(--cr-verde); }
-.cr-vermelho { background: var(--cr-vermelho); }
+.cr-restrito { background: var(--cr-restrito); }
 .cr-passagem { background: linear-gradient(90deg, var(--cr-laranja), var(--cr-azul)); }
 .cr-faixa.cr-passagem { background: linear-gradient(180deg, var(--cr-laranja), var(--cr-azul)); }
 .cr-ent:hover, .cr-ent.cr-ativa { outline: 2px solid var(--teal-dark); outline-offset: 1px; z-index: 3; }
@@ -1077,7 +1078,7 @@
     <div data-cronologia></div>
     <div class="mini-grid">
       <div class="mini"><h3>O tempo corre para baixo</h3><p>Cada coluna é uma parte da história. As duas linhas marcam a lesão e a cirurgia. Os meses longos sem registos encolhem, com uma marca de corte.</p></div>
-      <div class="mini"><h3>As cores dizem de onde vem</h3><p>A laranja, o que vem do joelho antes de haver protocolo; a azul, o que o protocolo da equipa define depois da decisão; a verde e a vermelho, o desporto livre ou com limites. Nunca dizem se está bem ou mal.</p></div>
+      <div class="mini"><h3>As cores dizem de onde vem</h3><p>A laranja, o que vem do joelho antes de haver protocolo; a azul, o que o protocolo da equipa define depois da decisão; a verde e a âmbar, o desporto livre ou com limites. Nunca dizem se está bem ou mal.</p></div>
       <div class="mini"><h3>As datas como foram ditas</h3><p>«Em abril» não passa a «1 de abril». Uma data aproximada desenha-se como um intervalo, e o que não tem data fica à parte.</p></div>
       <div class="mini"><h3>Cada pessoa vê o seu</h3><p>O cirurgião vê tudo; o fisioterapeuta, a reabilitação; a administrativa, os contactos, a lista e a cirurgia. Cada um pode abrir as outras colunas, dentro do que o seu papel pode ler.</p></div>
     </div>
@@ -1317,8 +1318,8 @@
      tipo        a linha da tabela do #5044 §2 (C01 … C13)
      cor         a categoria do esquema do dono: laranja (da articulação, antes do protocolo) · azul (o que
                  o protocolo ativado define) · passagem (a consulta onde se passa de um ao outro) · protocolo
-                 (o próprio protocolo) · verde / vermelho (desporto livre / restrito). Diz de onde vem, nunca
-                 se está bem ou mal (D5)
+                 (o próprio protocolo) · verde / restrito (desporto livre / restrito; o restrito é âmbar desde
+                 12/12, para não se ler como juízo). Diz de onde vem, nunca se está bem ou mal (D5)
      curto       o rótulo curto à vista (#5044 §5.1 «um rótulo curto»); rotulo = o nome completo, atrás do «i»
      data        { dia: "AAAA-MM-DD", precisao: "dia" | "semana" | "mes" | "ano" }: grava-se o PRIMEIRO dia do
                  período (E1-b4; a semana é ISO e começa à segunda); null = «sem data» (bloco à parte, §4)
@@ -1332,6 +1333,12 @@
                  de um período (lista, C12)
      nota        texto livre: só atrás do «i», e só para quem o pode ler (D4; a administrativa não o vê)
      regra       uma frase que diz que regra aprovada esta entrada mostra (só na maqueta; a app não a tem)
+
+   Regra do dono (12/12, «se o trauma foi no dia 8 então a urgência vai ser nesse dia ou a seguir»): uma entrada
+   presa ao acontecimento de início do caso (por uma ligação a ele, como a urgência pelo trauma) NUNCA se desenha
+   antes dele. Se a data aproximada começa antes, o intervalo desenhado começa no dia do acontecimento e vai até
+   ao fim do período escrito; nada fica acima da linha do trauma. O pormenor diz «março de 2025, no dia do trauma
+   ou depois». Grava-se na mesma o que foi escrito (o mês); só o desenho e a frase mudam.
    ===================================================================================================== */
 const CRONOLOGIA_EXEMPLO = {
   inventado: true,
@@ -1374,9 +1381,10 @@ const CRONOLOGIA_EXEMPLO = {
     /* ---- Contactos — C07 (`contacts` + `contact_cases`), cada um com o seu assunto (E1, E2) ---- */
     { id: "K0", coluna: "contactos", tipo: "C07", cor: "laranja", curto: "Urgência", rotulo: "Urgência, noutra instituição",
       data: { dia: "2025-03-01", precisao: "mes" }, origem: { caso: 1 }, registadoEm: "K1",
+      ligacoes: [{ tipo: "pelo trauma", para: "A1" }],
       contacto: { assunto: "urgência (de fora)", onde: "outra instituição", quem: "registado pelo cirurgião" },
       nota: "Foi à urgência depois da torção; não sabe o dia.",
-      regra: "«Março de 2025» cruza o início do caso: fica dentro do caso (decisão do dono, 12/12). A ordem em relação à torção não se sabe." },
+      regra: "Presa ao trauma, nunca se desenha antes dele: o intervalo vai do dia do trauma ao fim de março, e fica dentro do caso (decisões do dono, 12/12)." },
     { id: "K1", coluna: "contactos", tipo: "C07", cor: "laranja", curto: "1.ª consulta", rotulo: "1.ª consulta de joelho",
       data: { dia: "2025-03-20", precisao: "dia" }, origem: { caso: 1 },
       contacto: { assunto: "1.ª consulta de joelho (comum da área)", onde: "cá", quem: "cirurgião" },
@@ -1526,7 +1534,7 @@ const CRONOLOGIA_EXEMPLO = {
     { id: "DS0", coluna: "desporto", tipo: "C03", cor: "verde", curto: "Futebol", rotulo: "Futebol amador, duas vezes por semana (o nível de antes)",
       data: { dia: "2015-01-01", precisao: "ano" }, fim: { dia: "2025-03-08", precisao: "dia" }, origem: { antecedente: true }, registadoEm: "K1",
       regra: "Antes do início do caso: fica como antecedente, fora da faixa do caso. Começou em 2015, sem mês: o início é um intervalo." },
-    { id: "DS1", coluna: "desporto", tipo: "C04", cor: "vermelho", curto: "Futebol restrito", rotulo: "Futebol: restrito",
+    { id: "DS1", coluna: "desporto", tipo: "C04", cor: "restrito", curto: "Futebol restrito", rotulo: "Futebol: restrito",
       data: { dia: "2025-09-16", precisao: "dia" }, fim: { dia: "2026-08-01", precisao: "mes" }, origem: { caso: 1 }, registo: "definido pelo protocolo, contado do dia 0",
       ligacoes: [{ tipo: "do protocolo", para: "PR" }] },
     { id: "DS2", coluna: "desporto", tipo: "C04", cor: "azul", curto: "Bicicleta", rotulo: "Bicicleta (a partir da semana 12)",
@@ -1593,13 +1601,28 @@ const CRONOLOGIA_EXEMPLO = {
     if (d.precisao === "ano") return String(x.getUTCFullYear());
     return diaLongo(n);
   }
-  function entre(d) {
-    const p = periodo(d), a = dt(p[0]), b = dt(p[1]);
+  function entre(d, pv) {
+    const p = pv || periodo(d), a = dt(p[0]), b = dt(p[1]);
     if (a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth())
       return "entre " + a.getUTCDate() + " e " + b.getUTCDate() + " de " + MESES[a.getUTCMonth()] + " de " + a.getUTCFullYear();
     return "entre " + diaLongo(p[0]) + " e " + diaLongo(p[1]);
   }
   const aprox = d => d && d.precisao !== "dia";
+  // Regra do dono (12/12): presa ao acontecimento de início de um caso, a entrada nunca começa antes dele.
+  function limiteInicio(D, e) {
+    let lim = null;
+    (e.ligacoes || []).forEach(l => {
+      if (!D.casos.some(c => c.inicio === l.para)) return;
+      const t = D.entradas.find(x => x.id === l.para);
+      if (t && t.data) { const n = periodo(t.data)[0]; if (lim === null || n > lim) lim = n; }
+    });
+    return lim;
+  }
+  function periodoVisto(D, e) {
+    const p = periodo(e.data), lim = limiteInicio(D, e);
+    return lim !== null && lim > p[0] && lim <= p[1] ? [lim, p[1]] : p;
+  }
+  const cortadoNoInicio = (D, e) => periodoVisto(D, e)[0] !== periodo(e.data)[0];
   function duracao(d) {
     if (d < 14) return d + (d === 1 ? " dia" : " dias");
     if (d < 60) return Math.round(d / 7) + " semanas";
@@ -1613,7 +1636,7 @@ const CRONOLOGIA_EXEMPLO = {
     const ks = new Set([dn(D.hoje)]);
     D.entradas.forEach(e => {
       if (!e.data) return;
-      periodo(e.data).forEach(n => ks.add(n));
+      periodoVisto(D, e).forEach(n => ks.add(n));
       if (e.fim && e.fim.dia) periodo(e.fim).forEach(n => ks.add(n));
       (e.marcos || []).forEach(m => ks.add(dn(m.dia)));
     });
@@ -1698,14 +1721,15 @@ const CRONOLOGIA_EXEMPLO = {
         el("li", {}, "A faixa fina à esquerda é o caso, do acontecimento de início à alta. O que fica fora dela é antecedente."),
         el("li", {}, "Os intervalos longos sem registos encolhem; a marca de corte diz quanto tempo ficou de fora."),
         el("li", {}, "Uma data aproximada desenha-se como intervalo (o tracejado à esquerda, ou a ponta esbatida de uma barra), ordena-se pelo primeiro dia possível e mostra-se como foi escrita."),
-        el("li", {}, "As cores são as do esquema do dono: dizem de onde vem a entrada, nunca se está bem ou mal."),
+        el("li", {}, "As cores são as do esquema do dono (o restrito em âmbar): dizem de onde vem a entrada, nunca se está bem ou mal."),
+        el("li", {}, "Uma entrada presa ao acontecimento de início nunca se desenha antes dele."),
         el("li", {}, "Passe o rato ou toque numa entrada para ver o pormenor; um toque fixa-o. Esc fecha.")));
     raiz.append(el("div", { class: "cr-legenda" },
       sw("cr-laranja", "da articulação, antes do protocolo"),
       sw("cr-azul", "definido pelo protocolo ativado"),
       sw("cr-passagem", "a consulta de passagem"),
       sw("cr-verde", "desporto livre"),
-      sw("cr-vermelho", "desporto restrito"),
+      sw("cr-restrito", "desporto restrito"),
       sw("cr-sw-aprox", "data aproximada", "background:repeating-linear-gradient(180deg,var(--t3) 0 3px,transparent 3px 6px)"),
       sw("cr-sw-corte", "corte no tempo", "background:var(--s4);border-top:1px solid var(--t3);border-bottom:1px solid var(--t3)"),
       como));
@@ -1808,7 +1832,7 @@ const CRONOLOGIA_EXEMPLO = {
         const x = colX.get(c.id), da = D.entradas.filter(e => e.coluna === c.id && e.data);
         // períodos: em faixas lado a lado quando se sobrepõem
         const faixas = da.filter(e => e.fim).map(e => {
-          const p = periodo(e.data), topo = escala.y(p[0]), iniFim = escala.y(p[1]);
+          const p = periodoVisto(D, e), topo = escala.y(p[0]), iniFim = escala.y(p[1]);
           let fundo, fimIni = null;
           if (e.fim.aberto) fundo = yh; else { const q = periodo(e.fim); fimIni = escala.y(q[0]); fundo = escala.y(q[1]); }
           return { e, topo, iniFim, fimIni, fundo: Math.max(fundo, topo + 24) };
@@ -1830,9 +1854,9 @@ const CRONOLOGIA_EXEMPLO = {
         });
         // pontos: empilham-se quando caem no mesmo sítio
         let ult = -1e9;
-        da.filter(e => !e.fim).map(e => { const p = periodo(e.data); return { e, y: escala.y(p[0]), y1: escala.y(p[1]), ap: p[1] > p[0] }; })
+        da.filter(e => !e.fim).map(e => { const p = periodoVisto(D, e); return { e, y: escala.y(p[0]), y1: escala.y(p[1]), ap: p[1] > p[0], cortado: cortadoNoInicio(D, e) }; })
           .sort((a, b) => a.y - b.y).forEach(g => {
-            let topo = g.y - 11; if (topo < ult + 2) topo = ult + 2; ult = topo + 22;
+            let topo = g.cortado ? g.y + 1 : g.y - 11; /* cortado no início: começa na linha, nunca acima dela */ if (topo < ult + 2) topo = ult + 2; ult = topo + 22;
             const b = botao(g.e, "cr-ponto"), dx = g.ap ? 10 : 0;
             b.style.cssText = "left:" + (x + 4 + dx) + "px;top:" + topo + "px;width:" + (W - 8 - dx) + "px";
             b.append(el("span", { class: "cr-txt" }, g.e.curto));
@@ -1882,8 +1906,8 @@ const CRONOLOGIA_EXEMPLO = {
       else if (e.fim) {
         linha(dl, "Quando", "de " + escrita(e.data) + (e.fim.aberto ? "" : " a " + escrita(e.fim)));
         if (e.fim.aberto) linha(dl, "Fim", e.fim.aberto);
-      } else linha(dl, "Quando", escrita(e.data));
-      if (e.data && aprox(e.data)) linha(dl, "Período", entre(e.data) + "; ordena-se pelo primeiro dia");
+      } else linha(dl, "Quando", escrita(e.data) + (cortadoNoInicio(D, e) ? ", no dia do trauma ou depois" : ""));
+      if (e.data && aprox(e.data)) linha(dl, "Período", entre(e.data, periodoVisto(D, e)) + "; ordena-se pelo primeiro dia");
       if (e.fim && e.fim.dia && aprox(e.fim)) linha(dl, "Fim", entre(e.fim));
       if (e.data && !aprox(e.data)) linha(dl, "No tempo", relativa(dn(e.data.dia)));
       if (e.contacto) {
