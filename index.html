@@ -934,7 +934,7 @@
   <div class="wrap">
     <p class="sec-eyebrow">03 · Três formas de usar</p>
     <h2>A mesma aplicação, em três formas</h2>
-    <p>O código é o mesmo nas três; muda onde corre e o que lá entra. Os <strong>catálogos comuns</strong> (os termos clínicos e a lista comum de materiais) mantêm-se num só sítio, o servidor central da UBNIC, e chegam às outras instalações <strong>só de leitura</strong>. Os dados dos doentes nunca fazem o caminho inverso.</p>
+    <p>O código é o mesmo nas três; muda onde corre e o que lá entra. Os <strong>catálogos comuns</strong> (termos clínicos, medidas e questionários, cartões da consulta, materiais, procedimentos e reabilitação) mantêm-se num só sítio, o servidor central da UBNIC, que é a própria instalação sem doentes, e chegam às outras instalações <strong>só de leitura</strong>. No sentido inverso só seguem pedidos de catálogo ao curador; os dados dos doentes nunca fazem esse caminho.</p>
 
     <div class="glass topo" aria-label="Como as três formas se ligam">
       <div class="topo-central">
@@ -943,9 +943,9 @@
       <div class="topo-links" aria-hidden="true">
         <span>usa-se diretamente</span>
         <span class="ok">↓ catálogos, só de leitura</span>
-        <span class="ok">↓ catálogos, só de leitura · <span class="no">dados de doentes ✕</span></span>
+        <span class="ok">↓ catálogos, só de leitura · ↑ só pedidos de catálogo · <span class="no">dados de doentes ✕</span></span>
       </div>
-      <p class="topo-note" aria-hidden="true">↓ os catálogos descem, só de leitura · os dados de doentes nunca sobem</p>
+      <p class="topo-note" aria-hidden="true">↓ os catálogos descem, só de leitura · ↑ sobem só pedidos de catálogo · os dados de doentes nunca sobem</p>
       <div class="topo-row">
         <div class="arch-node"><div class="t">1 · Sem doentes</div><div class="d">protocolos, material e documentos do bloco</div></div>
         <div class="arch-node"><div class="t">2 · Alojada no servidor UBNIC</div><div class="d">o produto completo, com doentes</div></div>
@@ -975,7 +975,7 @@
           <dt>O que tem</dt>
           <dd>Tudo o que está no esquema: o caso e a linha do tempo, a consulta, a lista e o agendamento, o plano do bloco, os documentos, os questionários e os indicadores.</dd>
           <dt>Onde ficam os dados</dt>
-          <dd>No servidor UBNIC, em Portugal, cifrados campo a campo, com as chaves fora da base. Cada instituição só vê o que é seu. <strong>A instituição é a responsável pelos dados</strong>; a CPS Concept trata-os por conta dela, com contrato (Art. 28.º do RGPD).</dd>
+          <dd>No servidor UBNIC, em Portugal, cifrados campo a campo, com as chaves fora da base. <strong>É uma só instalação, partilhada por várias instituições, e cada uma só vê o que é seu.</strong> <strong>A instituição é a responsável pelos dados</strong>; a CPS Concept trata-os por conta dela, com contrato (Art. 28.º do RGPD).</dd>
           <dt>O que sai da instituição</dt>
           <dd>Os dados vivem no servidor UBNIC, ao abrigo desse contrato. A entrada chega por um túnel cifrado, sem portas abertas no servidor; as cópias de segurança são cifradas e o restauro está ensaiado.</dd>
         </dl>
@@ -990,7 +990,7 @@
           <dt>Onde ficam os dados</dt>
           <dd><strong>Só na instituição.</strong> Corre na rede interna; de fora, só as ligações dos questionários aos doentes, pela entrada que a informática da instituição definir. As mensagens saem pelos canais da instituição e as cópias de segurança ficam onde ela decidir.</dd>
           <dt>O que sai da instituição</dt>
-          <dd><strong>Nada de dados de doentes.</strong> A instalação liga-se ao servidor central só para <strong>receber os catálogos</strong> comuns, só de leitura, com as versões guardadas. A manutenção faz-se com o acesso que a instituição acordar, e fica registada na auditoria.</dd>
+          <dd><strong>Nada de dados de doentes.</strong> A instalação liga-se ao servidor central só para <strong>receber os catálogos</strong> comuns (termos clínicos, medidas e questionários, cartões da consulta, materiais, procedimentos e reabilitação), só de leitura, com as versões guardadas, e para <strong>enviar pedidos de catálogo</strong>: pedir ao curador um termo ou um material novo. A manutenção faz-se com o acesso que a instituição acordar, e fica registada na auditoria.</dd>
         </dl>
       </article>
     </div>
@@ -1005,7 +1005,7 @@
             <tr><td>Onde corre</td><td>Servidor UBNIC</td><td>Servidor UBNIC, em Portugal</td><td>Centro de dados da instituição</td></tr>
             <tr><td>Quem guarda os dados</td><td>—</td><td>CPS Concept, por conta da instituição (Art. 28.º RGPD)</td><td>A instituição</td></tr>
             <tr><td>Catálogos comuns</td><td>Vivem aqui</td><td>Recebidos, só de leitura</td><td>Recebidos, só de leitura</td></tr>
-            <tr><td>Ligação ao servidor central</td><td>É o servidor central</td><td>—</td><td>Só para receber catálogos</td></tr>
+            <tr><td>Ligação ao servidor central</td><td>É o servidor central</td><td>—</td><td>Recebe catálogos; envia só pedidos de catálogo ao curador</td></tr>
             <tr><td>Mensagens aos doentes</td><td>Nenhumas</td><td>Correio e SMS por fornecedor</td><td>Pelos canais da instituição</td></tr>
             <tr><td>Cópias de segurança</td><td>Cifradas, restauro ensaiado</td><td>Cifradas, restauro ensaiado</td><td>Destino e guarda definidos pela instituição</td></tr>
             <tr><td>Manutenção</td><td>CPS Concept</td><td>CPS Concept</td><td>CPS Concept, com o acesso acordado, registado na auditoria</td></tr>
@@ -1066,7 +1066,7 @@
         <tr><td>Delegado comercial</td><td>O que vai ser preciso do material da sua empresa</td><td>O nome do doente, dados clínicos, o material das outras empresas</td></tr>
         <tr><td>Mensagens (correio, SMS)</td><td>Convites, lembretes e ligações</td><td>Conteúdo clínico</td></tr>
         <tr><td>Registos técnicos e avisos da infraestrutura</td><td>O estado da máquina: o que falhou</td><td>Dados de doentes, credenciais, conteúdo da aplicação</td></tr>
-        <tr><td>Servidor central (instalação na instituição)</td><td>Nada: a instalação só recebe catálogos</td><td>Dados de doentes</td></tr>
+        <tr><td>Servidor central (instalação na instituição)</td><td>Só pedidos de catálogo: um termo ou um material novo, pedido ao curador</td><td>Dados de doentes</td></tr>
       </tbody>
     </table></div>
     <div class="callout commit">
